@@ -333,7 +333,7 @@
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    size(); addEventListener('resize', size);
+    afterPaint(size); addEventListener('resize', size); // 첫 그리기를 막지 않게 크기는 그린 뒤에 잼
     // 화면 밖이면 그리기 루프 자체를 멈춤
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
