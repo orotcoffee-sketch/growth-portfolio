@@ -648,4 +648,31 @@
     setTimeout(() => { g.classList.remove('glitch'); void g.offsetWidth; g.classList.add('glitch'); }, 300);
     setTimeout(() => g.classList.remove('glitch'), 900);
   }));
+
+  // 기존 vs 리뉴얼 비교 슬라이더 (끌기 + 키보드)
+  $$('.ba-slider').forEach(sl => {
+    const input = $('input', sl);
+    const set = v => { v = clamp(v, 0, 100); sl.style.setProperty('--pos', v + '%'); input.value = Math.round(v); };
+    const fromX = x => { const r = sl.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
+    let down = false;
+    sl.addEventListener('pointerdown', e => { down = true; sl.setPointerCapture(e.pointerId); fromX(e.clientX); sl.classList.remove('hint'); });
+    sl.addEventListener('pointermove', e => { if (down) fromX(e.clientX); });
+    const up = () => { down = false; };
+    sl.addEventListener('pointerup', up); sl.addEventListener('pointercancel', up);
+    input.addEventListener('input', () => set(+input.value));
+    // 처음 보일 때 기존 화면을 잠깐 넓게 보여 준 뒤 가운데로
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      if (reduce) return;
+      sl.classList.add('hint');
+      let t0 = performance.now();
+      const run = now => {
+        const t = clamp((now - t0) / 1800, 0, 1);
+        if (down) return;
+        set(50 + Math.sin(t * Math.PI) * 35);
+        if (t < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }, { threshold: .5 }).observe(sl);
+  });
 })();

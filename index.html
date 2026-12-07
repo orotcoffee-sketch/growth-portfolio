@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="preload" href="assets/Geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=motion-4">
-  <script src="motion.js?v=motion-4" defer></script>
+  <link rel="stylesheet" href="style.css?v=motion-7">
+  <script src="motion.js?v=motion-7" defer></script>
 </head>
 <body id="top" class="is-loading">
   <noscript><style>.loader,.curtain{display:none}body.is-loading{overflow:auto}.hero-copy>*,.hero-stage,.hero-index a,.period{opacity:1!important;transform:none!important}</style></noscript>
@@ -82,7 +82,7 @@
           <div class="stage-inner">
             <img class="stage-card s1" src="assets/orot-home-v2.webp" srcset="assets/orot-home-v2-sm.webp 800w, assets/orot-home-v2.webp 1600w" sizes="(max-width:1024px) 80vw, 42vw" width="1600" height="744" decoding="async" fetchpriority="high" alt="개편된 OROT MUSIC 홈 화면">
             <img class="stage-card s2" src="assets/hana-desktop.webp" srcset="assets/hana-desktop-sm.webp 800w, assets/hana-desktop.webp 1180w" sizes="(max-width:1024px) 80vw, 42vw" width="1180" height="738" decoding="async" alt="하나돈까스 가맹 모집 랜딩 PC 화면">
-            <img class="stage-card s3" src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:1024px) 80vw, 42vw" width="1180" height="738" decoding="async" alt="온지 홈페이지 v9 시안">
+            <img class="stage-card s3" src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:1024px) 80vw, 42vw" width="1180" height="738" decoding="async" alt="온지 홈페이지 리뉴얼 첫 화면">
             <img class="stage-phone" src="assets/hana-mobile.webp" width="390" height="844" alt="하나돈까스 가맹 랜딩 모바일 화면">
             <span class="stage-chip c1">69.6% <small>스트리밍 비중</small></span>
             <span class="stage-chip c2">82/82 <small>격리 테스트</small></span>
@@ -95,7 +95,7 @@
       <nav class="hero-index wrap" aria-label="프로젝트 바로가기">
         <a href="#orot" data-accent="orot"><i>01</i><strong>OROT MUSIC</strong><span>전자음악 플랫폼</span></a>
         <a href="#global" data-accent="global"><i>02</i><strong>글로벌 콘텐츠</strong><span>4개국 · n8n</span></a>
-        <a href="#clinic" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>40~60대 상담 UX</span></a>
+        <a href="#clinic" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>팝업 광고 → 신뢰 첫 화면</span></a>
         <a href="#hana" data-accent="hana"><i>04</i><strong>하나돈까스</strong><span>가맹 모집 랜딩</span></a>
       </nav>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -171,7 +171,7 @@
       <ul class="work-list wrap" aria-label="프로젝트 목록">
         <li><a href="#orot" data-preview="assets/orot-genre-sm.webp" data-accent="orot"><i>01</i><strong>OROT MUSIC</strong><span>제품 성장 · 아티스트 마케팅</span><b aria-hidden="true">→</b></a></li>
         <li><a href="#global" data-preview="assets/cardnews-sm.webp" data-accent="global"><i>02</i><strong>글로벌 콘텐츠</strong><span>Instagram 수익화 · n8n</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="#clinic" data-preview="assets/clinic-desktop-sm.webp" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>탐색·상담 UX</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="#clinic" data-preview="assets/clinic-desktop-sm.webp" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>리뉴얼 Before &amp; After</span><b aria-hidden="true">→</b></a></li>
         <li><a href="#hana" data-preview="assets/hana-desktop-sm.webp" data-accent="hana"><i>04</i><strong>하나돈까스</strong><span>가맹 모집 · 하돈 · 내일창업 LAB</span><b aria-hidden="true">→</b></a></li>
       </ul>
       <div class="work-preview" aria-hidden="true"><img alt=""></div>
@@ -423,28 +423,77 @@
           <header class="case-head">
             <span class="case-num" aria-hidden="true">03</span>
             <div>
-              <p class="eyebrow">온지 홈페이지 · 탐색과 상담 UX</p>
-              <h3 id="clinic-title" class="reveal-text">환자는 왜 <br><em>상담을 망설일까?</em></h3>
-              <p class="case-q">40~60대가 증상을 찾고, <br>원장 설명을 본 뒤 상담으로 가게.</p>
+              <p class="eyebrow">온지 홈페이지 · 리뉴얼 Before &amp; After</p>
+              <h3 id="clinic-title" class="reveal-text">이름을 보고 온 환자가 <br><em>왜 첫 화면에서 돌아갈까?</em></h3>
+              <p class="case-q">팝업 광고 4장이 가린 옛날 홈페이지를, <br>환자가 궁금한 순서대로 다시 짰습니다.</p>
             </div>
             <div class="pulse" aria-hidden="true"><svg viewBox="0 0 200 60"><path d="M0 30 H60 L72 10 L86 50 L98 22 L108 30 H200"/></svg></div>
           </header>
 
           <div class="gallery" data-gallery>
             <div class="gallery-stage">
-              <div class="browser"><span></span><span></span><span></span><em>onzy · v9 HTML</em></div>
+              <div class="browser"><span></span><span></span><span></span><em>onzy · 리뉴얼 vs 기존</em></div>
               <button type="button" class="gallery-main" data-lightbox aria-label="선택한 화면 크게 보기">
-                <img src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:720px) 92vw, 1320px" width="1180" height="738" alt="온지 홈페이지 v9 메인 화면" loading="lazy" decoding="async">
+                <img src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:720px) 92vw, 1320px" width="1180" height="738" alt="온지 홈페이지 리뉴얼 첫 화면" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="gallery-tabs" role="tablist" aria-label="온지 화면 선택">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/clinic-desktop.webp" data-w="1180" data-h="738" data-alt="온지 v9 메인" data-cap="v9 메인 · 좌측 큰 메뉴, 중앙 콘텐츠, 우측 상담 독"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>v9 메인</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-media.webp" data-w="1180" data-h="738" data-alt="온지 v9 방송·YouTube 영역" data-cap="v9 방송·YouTube · 원장 설명 영상으로 신뢰 근거 제공"><img src="assets/clinic-media-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>방송·영상</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-mobile.webp" data-w="390" data-h="844" data-alt="온지 v9 모바일" data-cap="v9 모바일 화면" data-tall="1"><img src="assets/clinic-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>모바일</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-before.webp" data-w="1180" data-h="738" data-alt="온지 초기 v6 시안" data-cap="초기 v6 시안 · 개편 전 비교용"><img src="assets/clinic-before-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>초기 v6</span></button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/clinic-desktop.webp" data-w="1180" data-h="738" data-alt="온지 리뉴얼 첫 화면" data-cap="리뉴얼 첫 화면 · 팝업 대신 원장 얼굴과 두 병원 이름"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>리뉴얼</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-orig.webp" data-w="1180" data-h="738" data-alt="기존 온지 홈페이지 첫 화면, 팝업 4장이 본문을 가림" data-cap="기존 첫 화면 · 팝업 4장이 본문을 가림 (2026.12.01 캡처)"><img src="assets/clinic-orig-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>기존 원본</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-gov.webp" data-w="1180" data-h="738" data-alt="리뉴얼 공식 지정 화면" data-cap="공식 지정 · 띠 배너 한 줄 → 한 화면 전체, 정부 지정 5종을 글자로"><img src="assets/clinic-gov-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>공식 지정</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-parts.webp" data-w="1180" data-h="738" data-alt="리뉴얼 진료 부위 탭과 3D 그림" data-cap="진료 부위 · 어깨를 첫 탭에, 누르면 병명과 치료 순서"><img src="assets/clinic-parts-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>진료 부위</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-media.webp" data-w="1180" data-h="738" data-alt="리뉴얼 방송·YouTube 영역" data-cap="방송·유튜브 · 흩어진 영상을 페이지 안에서 바로 재생"><img src="assets/clinic-media-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>방송·영상</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-mobile.webp" data-w="390" data-h="844" data-alt="온지 리뉴얼 모바일" data-cap="리뉴얼 모바일 · 하단 전화·카톡·지도 버튼" data-tall="1"><img src="assets/clinic-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>모바일</span></button>
             </div>
-            <p class="gallery-cap">v9 메인 · 좌측 큰 메뉴, 중앙 콘텐츠, 우측 상담 독</p>
+            <p class="gallery-cap">리뉴얼 첫 화면 · 팝업 대신 원장 얼굴과 두 병원 이름</p>
           </div>
+
+          <!-- BEFORE / AFTER -->
+          <section class="ba" aria-labelledby="ba-title">
+            <div class="ba-head rv">
+              <span class="tag t-research">기존 홈페이지 진단 · 2026.12.01 캡처</span>
+              <h4 id="ba-title">원본은 병원 홈페이지가 아니라 <br><em>광고 전단</em>처럼 보였습니다</h4>
+              <p>병원 이름으로 찾아오는 사람은 3년 새 <b>49%</b> 늘었습니다. 그런데 그분들이 처음 본 건 팝업 광고 4장이었습니다. 화면이 정신없고, 2023년에 멈춘 옛날 디자인이라 <b>좋은 병원인데 그 이유가 전달되지 않는</b> 마케팅 문제였습니다.</p>
+            </div>
+
+            <div class="ba-slider rv" style="--pos:50%">
+              <img class="ba-after" src="assets/clinic-renew.webp" srcset="assets/clinic-renew-sm.webp 800w, assets/clinic-renew.webp 1180w" sizes="(max-width:720px) 92vw, 1180px" width="1180" height="738" alt="리뉴얼 홈페이지 PC·폰 첫 화면: 원장 사진과 두 병원 이름" loading="lazy" decoding="async">
+              <div class="ba-before"><img src="assets/clinic-orig.webp" srcset="assets/clinic-orig-sm.webp 800w, assets/clinic-orig.webp 1180w" sizes="(max-width:720px) 92vw, 1180px" width="1180" height="738" alt="기존 홈페이지 PC·폰 첫 화면: 팝업 4장이 본문을 가림" loading="lazy" decoding="async"></div>
+              <span class="ba-line" aria-hidden="true"><i></i></span>
+              <em class="ba-l">기존</em><em class="ba-r">리뉴얼</em>
+              <input type="range" min="0" max="100" value="50" aria-label="기존과 리뉴얼 화면 비교 위치">
+            </div>
+            <p class="ba-hint">가운데 선을 좌우로 끌어 비교해 보세요</p>
+
+            <ol class="ba-problems">
+              <li class="rv" style="--d:0s"><b><span data-count="4">0</span>장</b><h5>팝업이 첫 화면을 가림</h5><p>휴진·협약·후원 공지가 광고처럼 겹쳐, 폰에서는 4번 닫아야 본문이 보였습니다.</p></li>
+              <li class="rv" style="--d:.08s"><b>그림 글자</b><h5>정보 대부분이 이미지 속</h5><p>진료시간·주차·정부 지정까지 그림이라 검색·AI에 안 잡히고, 확대하면 흐렸습니다.</p></li>
+              <li class="rv" style="--d:.16s"><b><span data-count="2023">0</span></b><h5>멈춘 소식</h5><p>언론보도 2021~2023, COPYRIGHT 2023. 운영하지 않는 병원처럼 보였습니다.</p></li>
+              <li class="rv" style="--d:.24s"><b><span data-count="7.6" data-dec="1">0</span>초</b><h5>폰 첫 화면까지</h5><p>PC 5.9MB의 무거운 페이지. 60~70대 환자는 폰에서 기다려 주지 않습니다.</p></li>
+            </ol>
+
+            <div class="ba-buried rv">
+              <h5>가장 강한 근거가 묻혀 있었다</h5>
+              <ul>
+                <li><b>정부 지정 5종</b> 반경 1.5km 의원·한의원 179곳 중 가장 많은데, 맨 위 띠 배너 한 줄</li>
+                <li><b>‘양·한방 진료’</b> 차별 문구였지만 주변 7곳도 같은 구성. 진짜 차별점은 <b>한 원장이 두 면허로 직접 진료</b></li>
+                <li><b>병원이 소개하고 싶은 순서</b> 의료진 5번째 · 통합치료 10번째 · 정통 프롤로 14번째</li>
+              </ul>
+              <small>건강보험심사평가원 병원정보(반경 1.5km) · 네이버 검색어 트렌드(이름 검색 2023→2026) · 기존 홈페이지 20개 섹션 분석</small>
+            </div>
+
+            <div class="ba-result rv">
+              <span class="tag t-qa">실측 · 구글 PageSpeed</span>
+              <h5>바뀐 결과 (페이지 품질)</h5>
+              <div class="ba-metrics">
+                <div><span>첫 화면 팝업</span><strong>4 → <em data-count="1">0</em></strong><small>공지 카드 1장으로</small></div>
+                <div><span>페이지 무게 (PC)</span><strong>5.9 → <em data-count="1.1" data-dec="1">0</em>MB</strong><small>약 1/5</small></div>
+                <div><span>첫 화면 표시 (PC)</span><strong>3.9 → <em data-count="1.2" data-dec="1">0</em>초</strong><small>약 3배 빠르게 · 폰 7.6→4.4초</small></div>
+                <div><span>읽기 쉬움 점수 (PC)</span><strong>67 → <em data-count="93">0</em></strong><small>폰 77→90</small></div>
+              </div>
+              <small class="ba-note">PC 2026.12.07 · 폰 기존 12.02 / 리뉴얼 12.07 측정, 잴 때마다 조금씩 다름. 검색 점수는 미리보기 주소(검색 차단)라 비교에서 뺐습니다. 환자·상담 증가는 아직 측정 전입니다.</small>
+            </div>
+          </section>
 
           <div class="key-row">
             <figure data-tilt class="kpi kpi-scale">
@@ -469,23 +518,23 @@
             </figure>
             <figure data-tilt class="kpi kpi-menu">
               <span class="tag t-research">조사</span>
-              <p class="kpi-title">경쟁 사이트에서 하나씩 가져온 것</p>
+              <p class="kpi-title">수상작 병원 사이트에서 표현만 가져온 것</p>
               <ul class="bench">
-                <li><b>하우림</b><span>원장 개인 브랜드</span></li>
-                <li><b>자생</b><span>예약 접근성</span></li>
-                <li><b>사람과</b><span>질환별 영상 연결</span></li>
-                <li><b>바를연</b><span>절제된 디자인·미디어</span></li>
+                <li><b>동탄제일병원</b><span>큰 이름·숫자 → 대표원장</span></li>
+                <li><b>자생한방병원</b><span>부위 선택 그림 → 진료 부위</span></li>
+                <li><b>1912허브앤코</b><span>사진이 모임 → 강의</span></li>
+                <li><b>실리코바이오</b><span>사진이 커짐 → 둘러보기</span></li>
               </ul>
-              <p class="menu-groups"><span>홈</span><span>진료</span><span>의료진</span><span>미디어</span></p>
-              <figcaption><small>초기 레퍼런스 12장 + 후속 비교 7곳 · 메뉴는 4개 그룹으로 확정</small></figcaption>
+              <p class="menu-groups"><span>리뷰 150건</span><span>레퍼런스 60곳+</span><span>시안 9차</span></p>
+              <figcaption><small>2024년 이후 GDWEB·DBCUT 수상작 · 구조는 베끼지 않고 표현 방식만</small></figcaption>
             </figure>
           </div>
 
           <ol class="story">
-            <li><i>조사</i><h4>한의원·병원 <br>레퍼런스 비교</h4><p>부산 직접 경쟁 병원도 함께 봤습니다. 실제 예약 전환율은 확인하지 않았습니다.</p></li>
-            <li><i>선택</i><h4>기관 소개보다 <br>증상에서 시작</h4><p><b>증상 선택 → 원장 설명 영상 → 전화·예약</b>을 한 흐름으로 묶었습니다.</p></li>
-            <li><i>제작</i><h4>PC 좌측 메뉴 · <br>우측 상담 독</h4><p>큰 버튼과 글자, 아이콘만 쓰지 않기. 모바일은 하단 상담 독.</p></li>
-            <li><i>버전</i><h4>V5 QA와 <br>v9 화면은 별개</h4><p>V5는 확대 점검 기록, v9는 실제 HTML 캡처입니다. 환자 테스트는 아직입니다.</p></li>
+            <li><i>조사</i><h4>리뷰 150건을 <br>직접 분류</h4><p>환자가 반복해 말한 강점은 <b>쉬운 설명(45건+)</b>, 양·한방 한곳에서(35건+). 아픈 부위는 어깨가 1위.</p></li>
+            <li><i>전략</i><h4>두 사람, <br>세 가지 메시지</h4><p>다른 데서 안 나은 만성 통증 환자와 부모님을 모시는 자녀. ‘두 방법 한 진료실 · 정부가 확인한 병원 · 오기 힘들면 찾아감’.</p></li>
+            <li><i>제작</i><h4>환자가 궁금한 <br>순서대로 6단계</h4><p><b>첫인상 → 내 문제 → 비교 → 결정 → 대상별 → 방문 준비</b>. 남색·명조·느린 움직임으로 차분하게.</p></li>
+            <li><i>원칙</i><h4>의료법을 <br>지키는 표현</h4><p>치료 후기 문장, ‘부작용 없음’·‘인증’ 같은 표현은 넣지 않고 기존 홈페이지 문장만 썼습니다.</p></li>
           </ol>
 
           <div class="scenario">
@@ -499,31 +548,31 @@
           <section class="pflow" aria-label="발표 흐름: 문제부터 가설까지">
             <div class="flow-head rv"><span class="flow-kicker">PRESENTATION FLOW</span><h4>문제에서 가설까지, <em>7단계</em></h4><p>문제 → 원인 조사 → 시장조사 → 잘못된 길 → 개편 → 계측 → 가설. 단계마다 근거의 종류를 태그로 구분했습니다.</p></div>
             <ol class="flow-steps">
-              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-research">문제 정의</span><h5>원장 이력·진료·방송·상담이 <br>흩어져 있었다</h5><p>기존 사이트에서는 40~60대 방문자가 증상을 찾고, 믿을 근거를 보고, 전화하기까지 여러 곳을 헤매야 했습니다.</p><small>프로젝트 결정 기록 · 포트폴리오 마스터</small></div></li>
-              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>어른들이 웹에서 <br>어려워하는 것</h5><p>작은 글자, 아이콘만 있는 버튼, 깊은 메뉴, 흐린 색 대비. W3C의 고령 사용자 가이드를 기준으로 삼았습니다. 모든 환자의 시선이 같다고 단정하지는 않았습니다.</p><small>결정 기록 · W3C WAI Older Users</small></div></li>
-              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>경쟁 사이트에서 <br>하나씩 배운 것</h5><p>초기 레퍼런스 12장과 후속 7곳, 부산의 직접 경쟁 병원까지 봤습니다. 원장 브랜드는 하우림, 예약 접근은 자생, 질환별 영상 연결은 사람과에서 배웠습니다. 원장 YouTube에는 방송출연 29개 등 재생목록이 이미 있었습니다.</p><small>결정 기록 · 재생목록 수는 중복 가능해 합산하지 않음</small></div></li>
-              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">반복 수정</span><h5>경쟁사 따라 하기와 <br>‘일부만 커지는’ 글자 확대</h5><p>처음엔 경쟁사처럼 상단 가로 메뉴와 퀵메뉴를 제안했다가 고쳤습니다. V2는 화면이 너무 크고 줄바꿈이 이상했으며, 개발용 문구가 환자 화면에 보였습니다. V4는 글자를 키우면 일부만 커졌습니다.</p><small>결정 기록 V1→V5</small></div></li>
-              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>왼쪽 큰 메뉴 · 가운데 내용 <br>· 오른쪽 상담 버튼</h5><p>메뉴는 4그룹으로 묶고, <b>증상 → 원장 설명 영상 → 전화·예약</b>을 한 흐름으로 이었습니다. 글자 확대는 화면 전체가 함께 125% 커지게 바꿨고, 모바일은 하단에 상담 버튼을 고정했습니다.</p><small>V5 반영 · v9 화면</small></div></li>
-              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-qa">QA 실측 · GA4 설계</span><h5>V5 QA는 실측, <br>GA4는 설계</h5><p>V5 브라우저 QA에서 <b>14개 요소가 1.25배로 커지고, 6개 화면에서 가로 넘침이 없음</b>을 확인했습니다. GA4에는 <code>symptom_selected</code> · <code>video_played</code> · <code>phone_click</code> · <code>reservation_click</code>을, 개인정보 없는 상담 원장에는 유효 상담 여부를 남기도록 설계했습니다. 운영 데이터는 없습니다.</p><small>V5 브라우저 QA 기록 · 계측 설계안</small></div></li>
-              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>상담 버튼 클릭률이 <br>3% → 4.5%가 되면</h5><p>방문 1,000건, 클릭 뒤 유효 상담 40%가 같다고 두면 유효 상담은 <b>12건 → 18건</b>입니다. 같은 기간·같은 유입에서 개편 전후를 비교해 확인합니다.</p><small>설명용 민감도 · 가정</small></div></li>
+              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-research">마케팅 문제</span><h5>이름을 보고 찾아왔는데, <br>첫 화면은 팝업 광고 4장</h5><p>병원 이름 검색은 2023→2026년 <b>49% 늘었습니다</b>. 관심은 커졌는데, 찾아온 사람이 처음 본 건 정신없이 겹친 팝업과 2023년에 멈춘 옛날 디자인이었습니다. 좋은 병원인데 그 이유가 전달되지 않았습니다.</p><small>네이버 검색어 트렌드 · 기존 홈페이지 캡처 2026.12.01</small></div></li>
+              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>홈페이지 진단 + <br>환자 리뷰 150건 분류</h5><p>기존 화면은 <b>팝업 4장 · 그림 속 글자 · 2023년에 멈춘 소식 · 폰 첫 화면 7.6초</b>. 반면 리뷰에서 환자가 꼽은 강점은 쉬운 설명(45건+)·양·한방 한곳(35건+)이었고, 아픈 부위는 어깨(40건)가 1위였습니다. 환자가 좋다고 말하는 점이 홈페이지에는 없었습니다.</p><small>네이버 플레이스 리뷰 약 150건 직접 분류 · 구글 PageSpeed</small></div></li>
+              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>주변은 ‘한 가지 방법’, <br>온지는 ‘한 원장이 두 면허’</h5><p>반경 1.5km에 정형외과 진료 36곳·한의원 46곳, 대부분 한 가지 방법으로 진료합니다. 온지는 정부 지정 5종으로 179곳 중 가장 많고, 유튜브 영상 218개·블로그 하루 3~4개를 쌓고 있었지만 모이는 곳이 없었습니다. 원도심 고령층은 부산 평균의 약 1.4배, 재택의료 검색은 3년 새 약 3배입니다.</p><small>심평원 병원정보 · 통계청 SGIS · 유튜브 Data API · 3C·SWOT</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">판단</span><h5>광고처럼 알리고, <br>병원이 하고 싶은 순서로 말했다</h5><p>팝업으로 소식을 밀어 넣는 방식은 신뢰보다 광고 느낌을 줬습니다. 차별 문구 ‘양·한방 진료’는 주변 7곳도 같았고, 순서는 병원 소개 위주라 <b>통합치료는 10번째, 정통 프롤로는 14번째</b>에 있었습니다. 가장 강한 근거인 정부 지정은 띠 배너 한 줄에 묻혔습니다.</p><small>기존 홈페이지 20개 섹션 분석</small></div></li>
+              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>강점은 그대로, <br>환자가 궁금한 순서로</h5><p>팝업 4장은 <b>공지 카드 1장</b>으로, 첫 화면은 원장 얼굴과 두 병원 이름으로. 정부 지정은 바로 아래 한 화면 전체, 어깨를 첫 탭에 둔 3D 부위 선택, 직접 만든 20초 프롤로 치료 영상, 보호자를 위한 방문진료 + 카톡·전화 문의. 남색·명조·느린 움직임으로 광고 느낌을 걷어 냈습니다.</p><small>리뉴얼 미리보기 2026.12.07 · 5일 동안 시안 9차 수정</small></div></li>
+              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-qa">PageSpeed 실측 · GA4 연결 전</span><h5>페이지 품질은 실측, <br>상담 클릭은 연결 대기</h5><p>구글 PageSpeed 실측: PC 무게 <b>5.9MB → 1.1MB</b>, 첫 화면 <b>3.9초 → 1.2초</b>, 읽기 쉬움 <b>67 → 93점</b>(폰 7.6→4.4초, 77→90점). GA4에는 <code>phone_click</code> · <code>kakao_click</code> · <code>map_click</code> · 방문진료 문의를 기록하도록 설계했고, 오픈 전 측정 ID 입력을 결정 요청으로 올렸습니다. 운영 데이터는 아직 없습니다.</p><small>구글 PageSpeed Insights 2026.12.02·12.07 · 오픈 전 결정 요청 3가지</small></div></li>
+              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>첫 화면에서 믿음이 생기면 <br>전화·카톡이 늘어난다</h5><p>오픈 뒤 4주 동안 기존 홈페이지와 비교해 <b>전화·카톡 클릭, 방문진료 문의, 길찾기 클릭</b>을 봅니다. 예를 들어 상담 버튼 클릭률이 3%→4.5%가 되면 방문 1,000건당 유효 상담은 <b>12건 → 18건</b>입니다(유효 비율 40% 가정).</p><small>리뉴얼 보고 ‘다음 단계’ · 설명용 민감도 · 가정</small></div></li>
             </ol>
             <details class="more script">
               <summary><span><b class="mic" aria-hidden="true"></b>발표 대본 · 단계별로 말할 문장</span><i aria-hidden="true"></i></summary>
               <div class="more-body">
                 <ol class="lines">
-                  <li><em>01 · 문제</em><p>“온지는 원장님 이력, 진료 정보, 방송, 상담 버튼이 여기저기 흩어져 있어서, 40~60대 환자가 전화까지 가기 어려운 구조였습니다.”</p></li>
-                  <li><em>02 · 원인 조사</em><p>“어른들이 웹에서 뭘 어려워하는지부터 봤습니다. 작은 글자, 아이콘만 있는 버튼, 깊은 메뉴였습니다.”</p></li>
-                  <li><em>03 · 시장조사</em><p>“경쟁 병원 사이트를 비교해서 원장 브랜드는 하우림, 예약은 자생, 질환별 영상은 사람과에서 배웠습니다.”</p></li>
-                  <li><em>04 · 잘못된 길</em><p>“처음엔 저도 경쟁사처럼 상단 메뉴를 제안했고, 글자가 너무 커지거나 일부만 커지는 문제가 있었습니다. 피드백을 받아 다섯 번 고쳤습니다.”</p></li>
-                  <li><em>05 · 개편</em><p>“최종적으로 왼쪽 큰 메뉴, 가운데 내용, 오른쪽 상담 버튼으로 나누고, 증상에서 원장 영상, 전화까지 한 흐름으로 묶었습니다.”</p></li>
-                  <li><em>06 · 계측</em><p>“V5에서 글자 확대가 14개 요소에 다 적용되고 6개 화면에서 넘치지 않는 건 직접 확인했습니다. 상담 클릭은 GA4 이벤트로 설계했지만 아직 운영 데이터는 없습니다.”</p></li>
-                  <li><em>07 · 가설</em><p>“가설은 상담 버튼 클릭률이 3%에서 4.5%로 오르면 유효 상담이 천 명당 12건에서 18건이 된다는 것이고, 개편 전후 비교로 확인할 계획입니다.”</p></li>
+                  <li><em>01 · 문제</em><p>“온지는 병원 이름으로 찾아오는 사람이 3년 새 49% 늘었습니다. 그런데 그분들이 처음 본 화면은 팝업 광고 네 장이었습니다. 정신없고 오래된 디자인이라, 좋은 병원인데 그 이유가 전달되지 않는 마케팅 문제였습니다.”</p></li>
+                  <li><em>02 · 원인 조사</em><p>“기존 홈페이지를 진단해 보니 팝업이 첫 화면을 가리고, 정보는 대부분 그림 속 글자였고, 소식은 2023년에 멈춰 있었습니다. 리뷰 150건을 직접 분류해 보니 환자는 ‘설명을 쉽게 해 준다’를 가장 많이 말했는데, 그 내용이 홈페이지에는 없었습니다.”</p></li>
+                  <li><em>03 · 시장조사</em><p>“주변 1.5킬로미터 병원은 대부분 한 가지 방법으로 진료합니다. 온지는 한 원장이 의사이자 한의사이고, 정부 지정 사업도 179곳 중 가장 많습니다. 강점은 확실한데 알리는 힘이 약했습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“기존 방식은 팝업으로 소식을 밀어 넣고, 병원이 소개하고 싶은 순서로 말했습니다. 그래서 가장 큰 차별점인 통합치료가 열 번째, 정부 지정은 띠 배너 한 줄이었습니다. 광고처럼 보이니 오히려 신뢰가 떨어졌습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“그래서 강점은 그대로 두고, 환자가 궁금한 순서대로 다시 짰습니다. 팝업 네 장은 카드 한 장으로 줄이고, 첫 화면에는 원장 얼굴과 두 병원 이름을 세웠습니다. 어깨를 첫 탭에 둔 부위 선택, 직접 만든 치료 영상, 보호자를 위한 방문진료 섹션을 넣었습니다.”</p></li>
+                  <li><em>06 · 계측</em><p>“페이지 품질은 구글 PageSpeed로 직접 쟀습니다. 무게는 5분의 1, 첫 화면은 3배 빨라졌고, 읽기 쉬움 점수는 67점에서 93점이 됐습니다. 전화·카톡 클릭은 GA4로 잡도록 설계했고, 오픈 전에 측정 ID 연결을 요청했습니다.”</p></li>
+                  <li><em>07 · 가설</em><p>“가설은 ‘첫 화면에서 믿음이 생기면 전화와 카톡이 늘어난다’입니다. 오픈 뒤 4주 동안 기존 홈페이지와 비교해 숫자로 다시 확인하겠습니다.”</p></li>
                 </ol>
-                <p class="warn"><b>말하지 않을 것</b> 예약·상담이 늘었다는 결과. V5 QA와 v9 화면은 다른 버전이고, 실제 환자 테스트는 아직입니다.</p>
+                <p class="warn"><b>말하지 않을 것</b> 속도·점수 개선을 환자나 상담 증가처럼 말하지 않습니다. 리뷰 문장은 의료법상 홈페이지에 싣지 않았고, 검색 점수는 미리보기 주소라 비교에서 뺐습니다.</p>
                 <div class="qa"><h6>예상 질문과 답</h6>
                   <dl>
-                    <dt>Q. 실제 환자에게 테스트했나요?</dt><dd>아직입니다. 브라우저 QA까지 했고, 200% 확대·키보드 테스트와 실제 환자 평가는 남아 있습니다.</dd>
-                    <dt>Q. 왜 왼쪽 메뉴인가요?</dt><dd>큰 글자 메뉴를 한눈에 보이게 하면서 상담 버튼은 오른쪽에 늘 보이게 나누려고 했습니다. 다만 모든 환자의 시선이 같다고 단정하지는 않습니다.</dd>
+                    <dt>Q. 팝업 공지는 병원이 꼭 알려야 하는 것 아닌가요?</dt><dd>그래서 없애지 않고 왼쪽 아래 공지 카드 한 장에 모았습니다. 휴진 같은 소식은 그대로 보이되 첫 화면을 가리지 않습니다.</dd>
+                    <dt>Q. 디자인만 예뻐진 것 아닌가요?</dt><dd>화면 결정마다 근거가 있습니다. 이름 검색 증가는 첫 화면, 어깨 1위는 부위 탭, 보호자 글 20%는 방문진료 섹션으로 이어졌습니다. 실제 상담 효과는 오픈 후 4주 숫자로 확인합니다.</dd>
                   </dl>
                 </div>
               </div>
@@ -549,7 +598,7 @@
             <div>
               <p class="eyebrow">하나돈까스 · 가맹 모집 + 하돈 · 내일창업 LAB</p>
               <h3 id="hana-title" class="reveal-text">예비 점주는 왜 <br><em>문의하지 않을까?</em></h3>
-              <p class="case-q">목표는 가맹점 확대. <br>창업비와 운영 부담을 먼저 이해시키기.</p>
+              <p class="case-q">맛 자랑하던 손님용 홈페이지를, <br>예비 창업자가 믿고 연락하는 랜딩으로.</p>
             </div>
             <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
           </header>
@@ -562,13 +611,62 @@
               </button>
             </div>
             <div class="gallery-tabs" role="tablist" aria-label="하나돈까스 화면 선택">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/hana-desktop.webp" data-w="1180" data-h="738" data-alt="하나돈까스 가맹 랜딩 PC" data-cap="가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>가맹 랜딩</span></button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/hana-desktop.webp" data-w="1180" data-h="738" data-alt="하나돈까스 가맹 랜딩 PC" data-cap="가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>새 랜딩</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/hana-orig.webp" data-w="686" data-h="537" data-alt="기존 하나돈까스 홈페이지 첫 화면" data-cap="기존 첫 화면 · ‘27년 전통’ 손님 인사 (hanadon.co.kr 2026.11.24 캡처)"><img src="assets/hana-orig.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>기존 원본</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/hana-orig-phone.webp" data-w="1048" data-h="493" data-alt="기존 홈페이지 휴대폰 화면 4장: 매출 팝업, 첫 화면, 그림 문구, 맨 끝 신청 폼" data-cap="기존 휴대폰 · 매출 팝업부터 26화면 끝 신청 폼까지"><img src="assets/hana-orig-phone.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>기존 휴대폰</span></button>
               <button type="button" role="tab" aria-selected="false" data-src="assets/hana-mobile.webp" data-w="390" data-h="844" data-alt="하나돈까스 가맹 랜딩 모바일" data-cap="가맹 랜딩 모바일 화면" data-tall="1"><img src="assets/hana-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>모바일</span></button>
               <button type="button" role="tab" aria-selected="false" data-src="assets/cro-desktop.webp" data-w="1180" data-h="738" data-alt="내일창업 LAB 교육 신청 화면" data-cap="내일창업 LAB v10.3 · 참여 목적을 먼저 고르는 신청 UX"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>내일창업 LAB</span></button>
               <button type="button" role="tab" aria-selected="false" data-src="assets/cro-mobile.webp" data-w="390" data-h="844" data-alt="내일창업 LAB 모바일" data-cap="내일창업 LAB 모바일 화면" data-tall="1"><img src="assets/cro-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>LAB 모바일</span></button>
             </div>
             <p class="gallery-cap">가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건</p>
           </div>
+
+          <!-- BEFORE / AFTER -->
+          <section class="ba" aria-labelledby="ba-hana-title">
+            <div class="ba-head rv">
+              <span class="tag t-research">기존 페이지 진단 · hanadon.co.kr 2026.11.24 캡처</span>
+              <h4 id="ba-hana-title">원래 페이지는 <em>맛집 광고</em>, <br>새 페이지는 창업 설명서</h4>
+              <p>예비 창업자는 ‘빨리 번다’보다 <b>‘안 망한다’</b>를 찾습니다. 그런데 원래 페이지는 ‘27년 전통’과 최고 매장 매출을 앞세운 손님용 홈페이지였고, 신청 폼은 휴대폰 26화면 맨 끝에 하나뿐이었습니다. 첫 화면을 <b>“2026년, 딱 10곳만” + 개점 지원 1,100만 원</b>으로 바꿨습니다.</p>
+            </div>
+
+            <div class="ba-slider ba-hana rv" style="--pos:50%">
+              <img class="ba-after" src="assets/hana-new.webp" width="686" height="537" alt="새 가맹 모집 랜딩 첫 화면: 2026년 딱 10곳만, 개점 지원 1,100만 원" loading="lazy" decoding="async">
+              <div class="ba-before"><img src="assets/hana-orig.webp" width="686" height="537" alt="기존 홈페이지 첫 화면: 꾸준히 사랑받는 27년 전통" loading="lazy" decoding="async"></div>
+              <span class="ba-line" aria-hidden="true"><i></i></span>
+              <em class="ba-l">기존</em><em class="ba-r">새 랜딩</em>
+              <input type="range" min="0" max="100" value="50" aria-label="기존 홈페이지와 새 랜딩 비교 위치">
+            </div>
+            <p class="ba-hint">가운데 선을 좌우로 끌어 비교해 보세요</p>
+
+            <ol class="ba-problems">
+              <li class="rv" style="--d:0s"><b><span data-count="26">0</span>화면</b><h5>휴대폰에서 신청까지</h5><p>신청 폼은 맨 끝에 하나. 처음 온 사람이 연락처를 남길 길이 멀었습니다.</p></li>
+              <li class="rv" style="--d:.08s"><b>5~6배</b><h5>평균보다 큰 매출을 앞세움</h5><p>첫 팝업 ‘부산 A점’ 최고 달 2억 2,314만 원, 본점 월평균 1억 8천만 원. 공시 가맹점 평균은 월 3,669만 원입니다.</p></li>
+              <li class="rv" style="--d:.16s"><b>0/50</b><h5>설명 글이 달린 그림</h5><p>문구가 전부 그림 속이라 검색되지 않고, 휴대폰에서 확대도 안 됐습니다.</p></li>
+              <li class="rv" style="--d:.24s"><b><span data-count="80">0</span>%</b><h5>맛·메뉴·후기 비중</h5><p>가맹 조건은 20%뿐. 창업자가 아니라 손님에게 하는 말이었습니다.</p></li>
+            </ol>
+
+            <div class="ba-buried rv">
+              <h5>이길 수 있는 숫자가 페이지 어디에도 없었다</h5>
+              <ul>
+                <li><b>폐점률 8년 평균 6.1%</b> 돈까스 가맹 평균 15.2%의 절반 이하, 57개 브랜드 중 6번째로 낮음</li>
+                <li><b>가맹점 연매출 4.40억 원</b> 최고 매장이 아닌 전 가맹점 평균, 보통 브랜드(2.94억 원)의 1.5배</li>
+                <li><b>비용표는 그림 한 장</b> 로열티 금액 없음 → 아홉 항목 글자 표 + 포함되지 않는 것까지 표기</li>
+              </ul>
+              <small>공정거래위원회 가맹정보 2017–2026 공시 · 8년 평균(2017–2024)이라 위 카드의 3.4%(2024년 한 해)와 기준이 다릅니다 · 원래 페이지 매출 표기는 가맹사업법상 과장 위험</small>
+            </div>
+
+            <div class="ba-result rv">
+              <span class="tag t-qa">제작 · 구조 비교와 자체 측정</span>
+              <h5>달라진 점</h5>
+              <div class="ba-metrics">
+                <div><span>휴대폰 첫 신청 버튼</span><strong>26 → <em data-count="1">0</em>화면</strong><small>화면마다 상담 막대</small></div>
+                <div><span>첫 화면 공식 숫자</span><strong>0 → <em data-count="5">0</em>개</strong><small>선착순 10곳 · 1,100만 원 · 폐점률 · 4.40억 · 27년</small></div>
+                <div><span>연락 방법</span><strong>1 → <em data-count="5">0</em>가지</strong><small>전화 · 상담 · 견학 · 비교 자료 · 챗봇</small></div>
+                <div><span>처음 받는 사진</span><strong>75 → <em data-count="5">0</em>장</strong><small>4,279KB → 835KB (2026.12.03)</small></div>
+              </div>
+              <small class="ba-note">화면 구조 비교와 자체 측정 값입니다. 실제 신청 증가는 아직 측정 전이고, 아래 퍼널은 60일 가정 데이터입니다.</small>
+            </div>
+          </section>
 
           <div class="key-row">
             <figure data-tilt class="kpi kpi-funnel">
@@ -619,7 +717,7 @@
               <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-research">문제 정의</span><h5>8,680만 원짜리 결정에 <br>단계가 하나뿐</h5><p>목표는 가맹점 확대였습니다. 그런데 홈페이지는 처음 온 사람에게 곧바로 ‘가맹 상담 신청’만 요구했습니다. 부담을 느낀 사람은 연락처 없이 떠납니다.</p><small>점주모집 보고서 3차 · 수정판 PPT</small></div></li>
               <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>아무도 하나돈까스를 <br>검색하지 않았다</h5><p>‘하나돈까스창업’은 월 <b>10회</b>, ‘창업박람회’는 <b>4,160회</b>로 416배 차이였습니다. 언론 기사 0건, 점주 영상 0편, 인스타 팔로워 275명. 홈페이지 문구는 대부분 이미지라 검색에 잡히지 않았습니다.</p><small>보고서 3차 · 네이버 검색광고 키워드 조회 2026.11</small></div></li>
               <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>경쟁사는 최고 매출, <br>우리는 낮은 폐점률</h5><p>돈까스 가맹은 117개 브랜드·2,909곳. 대부분 공시 평균의 2~3배인 최고 매장 매출을 앞세웁니다. 하나돈까스 폐점률은 <b>3.4%</b>(60곳 중간값 12.7%, 시장 21.4%). 신규 개점은 942곳에서 508곳으로 줄었고, 핵심 고객은 퇴직을 앞둔 50대 부부입니다.</p><small>보고서 3차 · 공정위 가맹사업 정보 2024년 말</small></div></li>
-              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">판단</span><h5>경쟁사처럼 큰 숫자를 <br>앞세우면 안 됐다</h5><p>기존 홈페이지는 ‘월매출 4천만 원 이상’과 본점 월 1.6~2.1억 원을 보여 줬습니다. 공시 평균은 월 약 3,390만 원이라 본점 숫자는 평균의 5~6배입니다. 창업비도 9,400만 원과 공시 8,680만 원의 기준 차이를 밝히지 않았습니다.</p><small>보고서 3차</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">판단</span><h5>경쟁사처럼 큰 숫자를 <br>앞세우면 안 됐다</h5><p>기존 홈페이지는 맛·메뉴·후기가 80%인 손님용 페이지였습니다. ‘27년 전통’ 아래 최고 매장 매출(평균의 5~6배)을 앞세웠고, 문구는 전부 그림이었으며, 휴대폰에서 신청 폼까지 <b>26화면</b>을 내려가야 했습니다. 창업비도 9,400만 원과 공시 8,680만 원의 기준 차이를 밝히지 않았습니다.</p><small>보고서 3차 · 랜딩 개편 보고 7·8쪽 (hanadon.co.kr 2026.11.24 캡처)</small></div></li>
               <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>‘오래 가는 창업’ + <br>작은 ‘예’부터 쌓는 랜딩</h5><p><b>무료 비교 리포트 → 본점·공장 견학 → 상담 → 계약</b> 순서로 문턱을 낮췄습니다. 14개 섹션의 텍스트 랜딩, 타깃 3종(퇴직 부부·업종 전환·지인 소개), 창업비 두 기준 동시 공개. 광고는 클릭당 4,440원인 ‘부산창업박람회’처럼 싼 검색어부터 시작합니다.</p><small>수정판 PPT · 보고서 3차</small></div></li>
               <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-dummy">시험 수신 · 더미 데이터</span><h5>Amplitude 핵심 지표 <br>‘정보공개서 받은 사람’</h5><p>v18에 Amplitude를 설치해 PC·모바일 <b>시험 이벤트 41개 도착</b>을 확인했습니다. 60일 더미로 읽어 보니 연락 시작 1,222 → 신청 154(<b>12.6%</b>)가 가장 큰 구멍이었고, 신청 비율은 점주 추천 5.3% vs 메타 광고 0.9%였습니다.</p><small>v18 측정 보고 · 더미 데이터, 실제 성과 아님</small></div></li>
               <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>신청서를 줄이고 <br>1시간 안에 연락하면</h5><p>신청률이 12.6%에서 15%가 되면 같은 유입에서 <b>154건 → 약 183건</b>입니다. 메타 광고 예산 30%를 4주간 점주 추천·매장 QR로 옮겨 신청당 비용도 비교합니다. 3개월 시범 뒤 예산을 다시 정합니다.</p><small>v18 보고 결정 요청 · 보고서 3차 · 가정</small></div></li>
@@ -631,8 +729,8 @@
                   <li><em>01 · 문제</em><p>“하나돈까스 목표는 가맹점 확대였는데, 홈페이지는 처음 온 사람에게 바로 ‘상담 신청’만 요구했습니다. 8,680만 원이 드는 결정을 한 번에 하라는 구조였습니다.”</p></li>
                   <li><em>02 · 원인 조사</em><p>“검색 데이터를 보니 ‘하나돈까스창업’은 한 달에 10번, ‘창업박람회’는 4,160번이었습니다. 예비 점주는 브랜드명이 아니라 일반 검색어로 찾는데, 그 길목에 하나돈까스가 없었습니다.”</p></li>
                   <li><em>03 · 시장조사</em><p>“경쟁사 대부분은 공시 평균의 2~3배 되는 최고 매장 매출을 앞세웠습니다. 반면 하나돈까스는 폐점률 3.4%로, 시장 21.4%의 약 6분의 1이었습니다.”</p></li>
-                  <li><em>04 · 잘못된 길</em><p>“기존 홈페이지도 본점 매출처럼 큰 숫자를 쓰고 있었는데, 이건 평균의 5~6배라 오히려 신뢰를 깎는 방향이었습니다.”</p></li>
-                  <li><em>05 · 개편</em><p>“그래서 ‘오래 가는 창업’으로 메시지를 바꾸고, 무료 비교 리포트, 공장 견학, 상담 순서로 작은 ‘예’부터 쌓는 랜딩을 만들었습니다. 창업비도 숨기지 않고 두 기준을 함께 공개했습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“기존 홈페이지는 사실 손님용이었습니다. ‘27년 전통’과 맛 이야기가 80%였고, 매출은 평균의 5~6배인 최고 매장 숫자였고, 휴대폰에서 신청까지 26화면을 내려가야 했습니다. 경쟁사와 같은 큰 숫자 방식이라 오히려 신뢰를 깎는 방향이었습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“그래서 첫 화면을 ‘27년 전통’에서 ‘2026년, 딱 10곳만’과 개점 지원 1,100만 원으로 바꾸고, 신청 버튼을 휴대폰 첫 화면에 올렸습니다. 메시지는 ‘오래 가는 창업’으로 바꾸고, 무료 비교 리포트, 공장 견학, 상담 순서로 작은 ‘예’부터 쌓는 랜딩을 만들었습니다. 창업비도 숨기지 않고 두 기준을 함께 공개했습니다.”</p></li>
                   <li><em>06 · 계측</em><p>“Amplitude를 v18에 설치해 시험 이벤트 41개가 들어오는 걸 확인했고, 60일 더미 데이터로 보니 연락 시작에서 신청으로 넘어가는 12.6%가 가장 큰 구멍이었습니다. 실제 성과가 아닌 더미라는 점을 먼저 밝힙니다.”</p></li>
                   <li><em>07 · 가설</em><p>“그래서 신청서 칸을 줄이고 1시간 안에 연락하면 신청률이 15%까지 오를 것이라는 가설을 세웠고, 같은 유입이면 154건이 약 183건이 됩니다. 3개월 시범으로 확인할 계획입니다.”</p></li>
                 </ol>
