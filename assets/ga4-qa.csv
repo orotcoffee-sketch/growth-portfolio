@@ -1,0 +1,13 @@
+scenario,records,expected,observed,passed
+accepted,1,1,1,True
+validation_error,1,0,0,True
+server_failure,1,0,0,True
+pending_only,1,0,0,True
+retry_to_success,2,1,1,True
+duplicate_success,2,1,1,True
+refresh_no_success_event,2,1,1,True
+denied_consent,1,0,0,True
+missing_key,1,0,0,True
+missing_campaign,1,1,1,True
+distinct_leads,2,2,2,True
+duplicate_cross_channel,2,1,1,True

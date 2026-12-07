@@ -1,0 +1,9 @@
+scenario,gross,cancelled,net,analytics_completes,analytics_cancels,passed
+exit_before_completion,0,0,0,0,0,True
+failure_then_retry,1,0,1,1,0,True
+completed_then_cancelled,1,1,0,1,1,True
+duplicate_cancel,1,1,0,1,1,True
+cancel_without_completion,0,0,0,0,0,True
+cancel_failed,1,0,1,1,0,True
+reapply_new_id,2,1,1,2,1,True
+cancel_after_analytics_consent_denied,1,1,0,0,0,True
