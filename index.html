@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=motion-2">
-  <script src="motion.js?v=motion-2" defer></script>
+  <link rel="preload" href="assets/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=motion-3">
+  <script src="motion.js?v=motion-3" defer></script>
 </head>
 <body id="top" class="is-loading">
   <noscript><style>.loader,.curtain{display:none}body.is-loading{overflow:auto}.hero-copy>*,.hero-stage,.hero-index a,.period{opacity:1!important;transform:none!important}</style></noscript>
@@ -79,9 +80,9 @@
 
         <figure class="hero-stage" data-tilt-stage>
           <div class="stage-inner">
-            <img class="stage-card s1" src="assets/orot-home-v2.webp" width="1600" height="744" alt="개편된 OROT MUSIC 홈 화면">
-            <img class="stage-card s2" src="assets/hana-desktop.webp" width="1180" height="738" alt="하나돈까스 가맹 모집 랜딩 PC 화면">
-            <img class="stage-card s3" src="assets/clinic-desktop.webp" width="1180" height="738" alt="온지 홈페이지 v9 시안">
+            <img class="stage-card s1" src="assets/orot-home-v2.webp" srcset="assets/orot-home-v2-sm.webp 800w, assets/orot-home-v2.webp 1600w" sizes="(max-width:1024px) 80vw, 42vw" width="1600" height="744" decoding="async" fetchpriority="high" alt="개편된 OROT MUSIC 홈 화면">
+            <img class="stage-card s2" src="assets/hana-desktop.webp" srcset="assets/hana-desktop-sm.webp 800w, assets/hana-desktop.webp 1180w" sizes="(max-width:1024px) 80vw, 42vw" width="1180" height="738" decoding="async" alt="하나돈까스 가맹 모집 랜딩 PC 화면">
+            <img class="stage-card s3" src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:1024px) 80vw, 42vw" width="1180" height="738" decoding="async" alt="온지 홈페이지 v9 시안">
             <img class="stage-phone" src="assets/hana-mobile.webp" width="390" height="844" alt="하나돈까스 가맹 랜딩 모바일 화면">
             <span class="stage-chip c1">69.6% <small>스트리밍 비중</small></span>
             <span class="stage-chip c2">82/82 <small>격리 테스트</small></span>
@@ -117,17 +118,17 @@
       <div class="process-sticky">
         <div class="wrap process-head">
           <p class="eyebrow">HOW I WORK</p>
-          <h2 id="process-title" class="reveal-text">모든 사례를<br><em>같은 순서</em>로 썼습니다</h2>
+          <h2 id="process-title" class="reveal-text">모든 사례를 <br><em>같은 순서</em>로 썼습니다</h2>
           <p class="process-sub">면접에서 나올 질문부터, 다음에 검증할 것까지.</p>
         </div>
         <div class="process-rail">
           <ol class="process-track">
-            <li><i>01</i><strong>질문</strong><p>면접관이 먼저 물을<br>“왜 이 문제였나?”</p></li>
-            <li><i>02</i><strong>조사</strong><p>시장 규모·검색어·<br>고객 요구 확인</p></li>
-            <li><i>03</i><strong>비교·선택</strong><p>다른 후보와 견주고<br>고른 이유 정리</p></li>
-            <li><i>04</i><strong>제작</strong><p>랜딩·제품·자동화<br>실제 화면 구현</p></li>
-            <li><i>05</i><strong>확인된 결과</strong><p>테스트·시험 수신 등<br>근거 있는 것만</p></li>
-            <li><i>06</i><strong>가정·다음 실험</strong><p>가정은 가정이라 쓰고<br>검증 계획 연결</p></li>
+            <li><i>01</i><strong>질문</strong><p>면접관이 먼저 물을 <br>“왜 이 문제였나?”</p></li>
+            <li><i>02</i><strong>조사</strong><p>시장 규모·검색어· <br>고객 요구 확인</p></li>
+            <li><i>03</i><strong>비교·선택</strong><p>다른 후보와 견주고 <br>고른 이유 정리</p></li>
+            <li><i>04</i><strong>제작</strong><p>랜딩·제품·자동화 <br>실제 화면 구현</p></li>
+            <li><i>05</i><strong>확인된 결과</strong><p>테스트·시험 수신 등 <br>근거 있는 것만</p></li>
+            <li><i>06</i><strong>가정·다음 실험</strong><p>가정은 가정이라 쓰고 <br>검증 계획 연결</p></li>
           </ol>
           <div class="process-line" aria-hidden="true"><i></i></div>
         </div>
@@ -145,9 +146,9 @@
     <!-- ───────── WALL ───────── -->
     <section class="wall" aria-label="실제 작업 화면 모음">
       <div class="wall-tilt" aria-hidden="true">
-        <div class="wall-row r1"><div class="wall-track"><img src="assets/orot-genre.webp" alt="" loading="lazy"><img src="assets/hana-desktop.webp" alt="" loading="lazy"><img src="assets/clinic-media.webp" alt="" loading="lazy"><img src="assets/orot-chart.webp" alt="" loading="lazy"><img src="assets/cro-desktop.webp" alt="" loading="lazy"><img src="assets/cardnews.webp" alt="" loading="lazy"><img src="assets/orot-genre.webp" alt="" loading="lazy"><img src="assets/hana-desktop.webp" alt="" loading="lazy"><img src="assets/clinic-media.webp" alt="" loading="lazy"><img src="assets/orot-chart.webp" alt="" loading="lazy"><img src="assets/cro-desktop.webp" alt="" loading="lazy"><img src="assets/cardnews.webp" alt="" loading="lazy"></div></div>
-        <div class="wall-row r2"><div class="wall-track"><img src="assets/orot-home-v2.webp" alt="" loading="lazy"><img src="assets/clinic-desktop.webp" alt="" loading="lazy"><img src="assets/orot.webp" alt="" loading="lazy"><img src="assets/hana-desktop.webp" alt="" loading="lazy"><img src="assets/clinic-before.webp" alt="" loading="lazy"><img src="assets/cro.webp" alt="" loading="lazy"><img src="assets/orot-home-v2.webp" alt="" loading="lazy"><img src="assets/clinic-desktop.webp" alt="" loading="lazy"><img src="assets/orot.webp" alt="" loading="lazy"><img src="assets/hana-desktop.webp" alt="" loading="lazy"><img src="assets/clinic-before.webp" alt="" loading="lazy"><img src="assets/cro.webp" alt="" loading="lazy"></div></div>
-        <div class="wall-row r3"><div class="wall-track"><img src="assets/orot-chart.webp" alt="" loading="lazy"><img src="assets/cro-desktop.webp" alt="" loading="lazy"><img src="assets/cardnews.webp" alt="" loading="lazy"><img src="assets/orot-home-v2.webp" alt="" loading="lazy"><img src="assets/clinic-desktop.webp" alt="" loading="lazy"><img src="assets/orot.webp" alt="" loading="lazy"><img src="assets/orot-chart.webp" alt="" loading="lazy"><img src="assets/cro-desktop.webp" alt="" loading="lazy"><img src="assets/cardnews.webp" alt="" loading="lazy"><img src="assets/orot-home-v2.webp" alt="" loading="lazy"><img src="assets/clinic-desktop.webp" alt="" loading="lazy"><img src="assets/orot.webp" alt="" loading="lazy"></div></div>
+        <div class="wall-row r1"><div class="wall-track"><img src="assets/orot-genre-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-media-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-chart-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cardnews-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-genre-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-media-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-chart-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cardnews-sm.webp" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="wall-row r2"><div class="wall-track"><img src="assets/orot-home-v2-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-before-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-home-v2-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-before-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-sm.webp" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="wall-row r3"><div class="wall-track"><img src="assets/orot-chart-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cardnews-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-home-v2-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-chart-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/cardnews-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-home-v2-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async"><img src="assets/orot-sm.webp" alt="" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="wall-title"><span>REAL</span><span>SCREENS</span><small>모두 직접 만든 실제 작업 화면입니다</small></div>
     </section>
@@ -156,7 +157,7 @@
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="wrap work-head">
         <div><p class="eyebrow">SELECTED WORK · 04</p>
-        <h2 id="work-title" class="reveal-text">네 가지<br><em>성장 전략</em></h2></div>
+        <h2 id="work-title" class="reveal-text">네 가지 <br><em>성장 전략</em></h2></div>
         <div class="legend" aria-label="근거 표시 범례">
           <span class="tag t-research">조사</span>
           <span class="tag t-qa">오프라인 QA</span>
@@ -168,10 +169,10 @@
       </div>
 
       <ul class="work-list wrap" aria-label="프로젝트 목록">
-        <li><a href="#orot" data-preview="assets/orot-genre.webp" data-accent="orot"><i>01</i><strong>OROT MUSIC</strong><span>제품 성장 · 아티스트 마케팅</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="#global" data-preview="assets/cardnews.webp" data-accent="global"><i>02</i><strong>글로벌 콘텐츠</strong><span>Instagram 수익화 · n8n</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="#clinic" data-preview="assets/clinic-desktop.webp" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>탐색·상담 UX</span><b aria-hidden="true">→</b></a></li>
-        <li><a href="#hana" data-preview="assets/hana-desktop.webp" data-accent="hana"><i>04</i><strong>하나돈까스</strong><span>가맹 모집 · 하돈 · 내일창업 LAB</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="#orot" data-preview="assets/orot-genre-sm.webp" data-accent="orot"><i>01</i><strong>OROT MUSIC</strong><span>제품 성장 · 아티스트 마케팅</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="#global" data-preview="assets/cardnews-sm.webp" data-accent="global"><i>02</i><strong>글로벌 콘텐츠</strong><span>Instagram 수익화 · n8n</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="#clinic" data-preview="assets/clinic-desktop-sm.webp" data-accent="clinic"><i>03</i><strong>온지 홈페이지</strong><span>탐색·상담 UX</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="#hana" data-preview="assets/hana-desktop-sm.webp" data-accent="hana"><i>04</i><strong>하나돈까스</strong><span>가맹 모집 · 하돈 · 내일창업 LAB</span><b aria-hidden="true">→</b></a></li>
       </ul>
       <div class="work-preview" aria-hidden="true"><img alt=""></div>
 
@@ -182,8 +183,8 @@
             <span class="case-num" aria-hidden="true">01</span>
             <div>
               <p class="eyebrow">OROT MUSIC · 제품 성장 + 아티스트 마케팅</p>
-              <h3 id="orot-title" class="reveal-text">왜 전자음악에<br><em>집중했나?</em></h3>
-              <p class="case-q">팬은 취향에 맞는 곡을 어떻게 찾을까?<br>AI 창작자는 첫 곡을 어디서 공개할까?</p>
+              <h3 id="orot-title" class="reveal-text">왜 전자음악에 <br><em>집중했나?</em></h3>
+              <p class="case-q">팬은 취향에 맞는 곡을 어떻게 찾을까? <br>AI 창작자는 첫 곡을 어디서 공개할까?</p>
             </div>
             <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </header>
@@ -192,14 +193,14 @@
             <div class="gallery-stage">
               <div class="browser"><span></span><span></span><span></span><em>orot · 개편 화면</em></div>
               <button type="button" class="gallery-main" data-lightbox aria-label="선택한 화면 크게 보기">
-                <img src="assets/orot-genre.webp" width="1600" height="690" alt="OROT 장르 둘러보기 화면 — House 하위 장르와 최신 곡" loading="lazy">
+                <img src="assets/orot-genre.webp" srcset="assets/orot-genre-sm.webp 800w, assets/orot-genre.webp 1600w" sizes="(max-width:720px) 92vw, 1320px" width="1600" height="690" alt="OROT 장르 둘러보기 화면 — House 하위 장르와 최신 곡" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="gallery-tabs" role="tablist" aria-label="OROT 화면 선택">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/orot-genre.webp" data-w="1600" data-h="690" data-alt="OROT 장르 둘러보기 화면" data-cap="장르 둘러보기 · House 하위 10개 장르로 바로 탐색"><img src="assets/orot-genre.webp" alt="" loading="lazy"><span>장르 탐색</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/orot-home-v2.webp" data-w="1600" data-h="744" data-alt="OROT 개편 홈 화면" data-cap="개편 홈 · 장르별 듣기와 시작하기 안내"><img src="assets/orot-home-v2.webp" alt="" loading="lazy"><span>홈</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/orot-chart.webp" data-w="1600" data-h="724" data-alt="OROT 장르별 차트 화면" data-cap="장르별 차트 화면 · 합성 데모 곡이며 실제 순위가 아닙니다"><img src="assets/orot-chart.webp" alt="" loading="lazy"><span>장르 차트</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/orot.webp" data-w="1440" data-h="920" data-alt="OROT Creator Studio 시안" data-cap="Creator Studio 시안 · 등록→권리 확인→공개"><img src="assets/orot.webp" alt="" loading="lazy"><span>창작자</span></button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/orot-genre.webp" data-w="1600" data-h="690" data-alt="OROT 장르 둘러보기 화면" data-cap="장르 둘러보기 · House 하위 10개 장르로 바로 탐색"><img src="assets/orot-genre-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>장르 탐색</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/orot-home-v2.webp" data-w="1600" data-h="744" data-alt="OROT 개편 홈 화면" data-cap="개편 홈 · 장르별 듣기와 시작하기 안내"><img src="assets/orot-home-v2-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>홈</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/orot-chart.webp" data-w="1600" data-h="724" data-alt="OROT 장르별 차트 화면" data-cap="장르별 차트 화면 · 합성 데모 곡이며 실제 순위가 아닙니다"><img src="assets/orot-chart-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>장르 차트</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/orot.webp" data-w="1440" data-h="920" data-alt="OROT Creator Studio 시안" data-cap="Creator Studio 시안 · 등록→권리 확인→공개"><img src="assets/orot-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>창작자</span></button>
             </div>
             <p class="gallery-cap">장르 둘러보기 · House 하위 10개 장르로 바로 탐색</p>
             <p class="fine">화면 속 곡·아티스트는 모두 합성 데모입니다. 청취·순위 실적이 아닙니다.</p>
@@ -230,15 +231,15 @@
           </div>
 
           <ol class="story">
-            <li><i>조사</i><h4>41개 플랫폼,<br>7개국 × 4장르</h4><p>범용 스트리밍과 음원 생성 서비스 사이의 빈자리를 찾았습니다. 국가·장르별 직접 수요는 미측정입니다.</p></li>
-            <li><i>선택</i><h4>‘발견 → 바로 듣기’<br>부터 검증</h4><p>House·UK Garage·Techno·Drum &amp; Bass를 탐색 범위로 정했습니다.</p></li>
-            <li><i>제작</i><h4>첫 재생과 첫 공개를<br>따로 설계</h4><p>청취자는 <b>장르 탐색 → 재생</b>, 창작자는 <b>등록 → 권리 확인 → 공개</b>.</p></li>
-            <li><i>SNS</i><h4>아티스트 홍보도<br>첫 재생으로 연결</h4><p>소재별 유입 → 장르 랜딩 → 첫 재생. 별도 프로젝트가 아니라 같은 흐름입니다.</p></li>
+            <li><i>조사</i><h4>41개 플랫폼, <br>7개국 × 4장르</h4><p>범용 스트리밍과 음원 생성 서비스 사이의 빈자리를 찾았습니다. 국가·장르별 직접 수요는 미측정입니다.</p></li>
+            <li><i>선택</i><h4>‘발견 → 바로 듣기’ <br>부터 검증</h4><p>House·UK Garage·Techno·Drum &amp; Bass를 탐색 범위로 정했습니다.</p></li>
+            <li><i>제작</i><h4>첫 재생과 첫 공개를 <br>따로 설계</h4><p>청취자는 <b>장르 탐색 → 재생</b>, 창작자는 <b>등록 → 권리 확인 → 공개</b>.</p></li>
+            <li><i>SNS</i><h4>아티스트 홍보도 <br>첫 재생으로 연결</h4><p>소재별 유입 → 장르 랜딩 → 첫 재생. 별도 프로젝트가 아니라 같은 흐름입니다.</p></li>
           </ol>
 
           <div class="scenario">
             <span class="tag t-assume">가정 · 워크북 시나리오</span>
-            <h4>곡당 $1.49일 때<br>주문 한 건의 남는 돈</h4>
+            <h4>곡당 $1.49일 때 <br>주문 한 건의 남는 돈</h4>
             <div class="duel">
               <div class="duel-item neg"><span>단품 1곡</span><div class="duel-bar"><i style="--w:19%"></i></div><b>−$0.13</b></div>
               <div class="duel-item pos"><span>5곡 묶음</span><div class="duel-bar"><i style="--w:81%"></i></div><b>+$0.55</b></div>
@@ -265,8 +266,8 @@
             <span class="case-num" aria-hidden="true">02</span>
             <div>
               <p class="eyebrow">글로벌 콘텐츠 · Instagram 수익화 + n8n</p>
-              <h3 id="global-title" class="reveal-text">왜 브라질의<br><em>생활비였나?</em></h3>
-              <p class="case-q">번역 뉴스 대신,<br>업데이트할 이유가 분명한 콘텐츠를 골랐습니다.</p>
+              <h3 id="global-title" class="reveal-text">왜 브라질의 <br><em>생활비였나?</em></h3>
+              <p class="case-q">번역 뉴스 대신, <br>업데이트할 이유가 분명한 콘텐츠를 골랐습니다.</p>
             </div>
             <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </header>
@@ -275,7 +276,7 @@
             <div class="gallery-stage">
               <div class="browser"><span></span><span></span><span></span><em>cardnews · v0.5 데모 출력</em></div>
               <button type="button" class="gallery-main" data-lightbox aria-label="카드뉴스 데모 크게 보기">
-                <img src="assets/cardnews.webp" width="1170" height="374" alt="승인형 자동화로 생성한 카드뉴스 데모 4장" loading="lazy">
+                <img src="assets/cardnews.webp" srcset="assets/cardnews-sm.webp 800w, assets/cardnews.webp 1170w" sizes="(max-width:720px) 92vw, 1320px" width="1170" height="374" alt="승인형 자동화로 생성한 카드뉴스 데모 4장" loading="lazy" decoding="async">
               </button>
             </div>
             <p class="gallery-cap">자동화 출력 예시 · 가상 후보로 만든 데모 카드 (게시되지 않음)</p>
@@ -304,23 +305,23 @@
                 <li><i>⑤</i>게시 확인</li>
               </ol>
               <div class="mini-stats">
-                <div><strong data-count="86">0</strong><span>v0.5 자동화 테스트 통과<br><small>v0.4 71개 → 86개</small></span></div>
-                <div><strong data-count="4">0</strong><span>데모 카드 생성<br><small>1080×1350</small></span></div>
+                <div><strong data-count="86">0</strong><span>v0.5 자동화 테스트 통과 <br><small>v0.4 71개 → 86개</small></span></div>
+                <div><strong data-count="4">0</strong><span>데모 카드 생성 <br><small>1080×1350</small></span></div>
               </div>
               <figcaption><small>v0.5 개발 기록 · 2026-11-03 · 실계정 자동 게시는 차단 상태</small></figcaption>
             </figure>
           </div>
 
           <ol class="story">
-            <li><i>조사</i><h4>4개국 ·<br>8개 세부시장</h4><p>브라질·멕시코·필리핀·인도네시아 자료를 직접 모아 비교표로 만들었습니다.</p></li>
-            <li><i>비교</i><h4>경쟁 상대부터<br>확인</h4><p>멕시코는 공공기관 인포그래픽, 인도네시아는 기존 생활경제 매체와 겹쳤습니다.</p></li>
-            <li><i>선택</i><h4>브라질 ·<br>생활비 카드뉴스</h4><p>잠재 도달 1위에, <b>PROCON-SP 가격 조사</b> 원문으로 반복 업데이트가 가능했습니다.</p></li>
-            <li><i>제작</i><h4>사람이 승인해야<br>게시되는 구조</h4><p>원문·날짜·권리 확인을 통과해야 승인·제작·게시 확인으로 넘어갑니다.</p></li>
+            <li><i>조사</i><h4>4개국 · <br>8개 세부시장</h4><p>브라질·멕시코·필리핀·인도네시아 자료를 직접 모아 비교표로 만들었습니다.</p></li>
+            <li><i>비교</i><h4>경쟁 상대부터 <br>확인</h4><p>멕시코는 공공기관 인포그래픽, 인도네시아는 기존 생활경제 매체와 겹쳤습니다.</p></li>
+            <li><i>선택</i><h4>브라질 · <br>생활비 카드뉴스</h4><p>잠재 도달 1위에, <b>PROCON-SP 가격 조사</b> 원문으로 반복 업데이트가 가능했습니다.</p></li>
+            <li><i>제작</i><h4>사람이 승인해야 <br>게시되는 구조</h4><p>원문·날짜·권리 확인을 통과해야 승인·제작·게시 확인으로 넘어갑니다.</p></li>
           </ol>
 
           <div class="scenario">
             <span class="tag t-assume">가정 · 30일 설명용</span>
-            <h4>카드 12편 · 편당 2만 원<br>협찬이 있으면?</h4>
+            <h4>카드 12편 · 편당 2만 원 <br>협찬이 있으면?</h4>
             <div class="duel">
               <div class="duel-item neg"><span>협찬 0건</span><div class="duel-bar"><i style="--w:80%"></i></div><b>−24만 원</b></div>
               <div class="duel-item pos"><span>협찬 1건 · 30만 원</span><div class="duel-bar"><i style="--w:20%"></i></div><b>+6만 원</b></div>
@@ -351,8 +352,8 @@
             <span class="case-num" aria-hidden="true">03</span>
             <div>
               <p class="eyebrow">온지 홈페이지 · 탐색과 상담 UX</p>
-              <h3 id="clinic-title" class="reveal-text">환자는 왜<br><em>상담을 망설일까?</em></h3>
-              <p class="case-q">40~60대가 증상을 찾고,<br>원장 설명을 본 뒤 상담으로 가게.</p>
+              <h3 id="clinic-title" class="reveal-text">환자는 왜 <br><em>상담을 망설일까?</em></h3>
+              <p class="case-q">40~60대가 증상을 찾고, <br>원장 설명을 본 뒤 상담으로 가게.</p>
             </div>
             <div class="pulse" aria-hidden="true"><svg viewBox="0 0 200 60"><path d="M0 30 H60 L72 10 L86 50 L98 22 L108 30 H200"/></svg></div>
           </header>
@@ -361,14 +362,14 @@
             <div class="gallery-stage">
               <div class="browser"><span></span><span></span><span></span><em>onzy · v9 HTML</em></div>
               <button type="button" class="gallery-main" data-lightbox aria-label="선택한 화면 크게 보기">
-                <img src="assets/clinic-desktop.webp" width="1180" height="738" alt="온지 홈페이지 v9 메인 화면" loading="lazy">
+                <img src="assets/clinic-desktop.webp" srcset="assets/clinic-desktop-sm.webp 800w, assets/clinic-desktop.webp 1180w" sizes="(max-width:720px) 92vw, 1320px" width="1180" height="738" alt="온지 홈페이지 v9 메인 화면" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="gallery-tabs" role="tablist" aria-label="온지 화면 선택">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/clinic-desktop.webp" data-w="1180" data-h="738" data-alt="온지 v9 메인" data-cap="v9 메인 · 좌측 큰 메뉴, 중앙 콘텐츠, 우측 상담 독"><img src="assets/clinic-desktop.webp" alt="" loading="lazy"><span>v9 메인</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-media.webp" data-w="1180" data-h="738" data-alt="온지 v9 방송·YouTube 영역" data-cap="v9 방송·YouTube · 원장 설명 영상으로 신뢰 근거 제공"><img src="assets/clinic-media.webp" alt="" loading="lazy"><span>방송·영상</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-mobile.webp" data-w="390" data-h="844" data-alt="온지 v9 모바일" data-cap="v9 모바일 화면" data-tall="1"><img src="assets/clinic-mobile.webp" alt="" loading="lazy"><span>모바일</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-before.webp" data-w="1180" data-h="738" data-alt="온지 초기 v6 시안" data-cap="초기 v6 시안 · 개편 전 비교용"><img src="assets/clinic-before.webp" alt="" loading="lazy"><span>초기 v6</span></button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/clinic-desktop.webp" data-w="1180" data-h="738" data-alt="온지 v9 메인" data-cap="v9 메인 · 좌측 큰 메뉴, 중앙 콘텐츠, 우측 상담 독"><img src="assets/clinic-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>v9 메인</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-media.webp" data-w="1180" data-h="738" data-alt="온지 v9 방송·YouTube 영역" data-cap="v9 방송·YouTube · 원장 설명 영상으로 신뢰 근거 제공"><img src="assets/clinic-media-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>방송·영상</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-mobile.webp" data-w="390" data-h="844" data-alt="온지 v9 모바일" data-cap="v9 모바일 화면" data-tall="1"><img src="assets/clinic-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>모바일</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/clinic-before.webp" data-w="1180" data-h="738" data-alt="온지 초기 v6 시안" data-cap="초기 v6 시안 · 개편 전 비교용"><img src="assets/clinic-before-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>초기 v6</span></button>
             </div>
             <p class="gallery-cap">v9 메인 · 좌측 큰 메뉴, 중앙 콘텐츠, 우측 상담 독</p>
           </div>
@@ -409,15 +410,15 @@
           </div>
 
           <ol class="story">
-            <li><i>조사</i><h4>한의원·병원<br>레퍼런스 비교</h4><p>부산 직접 경쟁 병원도 함께 봤습니다. 실제 예약 전환율은 확인하지 않았습니다.</p></li>
-            <li><i>선택</i><h4>기관 소개보다<br>증상에서 시작</h4><p><b>증상 선택 → 원장 설명 영상 → 전화·예약</b>을 한 흐름으로 묶었습니다.</p></li>
-            <li><i>제작</i><h4>PC 좌측 메뉴 ·<br>우측 상담 독</h4><p>큰 버튼과 글자, 아이콘만 쓰지 않기. 모바일은 하단 상담 독.</p></li>
-            <li><i>버전</i><h4>V5 QA와<br>v9 화면은 별개</h4><p>V5는 확대 점검 기록, v9는 실제 HTML 캡처입니다. 환자 테스트는 아직입니다.</p></li>
+            <li><i>조사</i><h4>한의원·병원 <br>레퍼런스 비교</h4><p>부산 직접 경쟁 병원도 함께 봤습니다. 실제 예약 전환율은 확인하지 않았습니다.</p></li>
+            <li><i>선택</i><h4>기관 소개보다 <br>증상에서 시작</h4><p><b>증상 선택 → 원장 설명 영상 → 전화·예약</b>을 한 흐름으로 묶었습니다.</p></li>
+            <li><i>제작</i><h4>PC 좌측 메뉴 · <br>우측 상담 독</h4><p>큰 버튼과 글자, 아이콘만 쓰지 않기. 모바일은 하단 상담 독.</p></li>
+            <li><i>버전</i><h4>V5 QA와 <br>v9 화면은 별개</h4><p>V5는 확대 점검 기록, v9는 실제 HTML 캡처입니다. 환자 테스트는 아직입니다.</p></li>
           </ol>
 
           <div class="scenario">
             <span class="tag t-assume">가정 · 민감도 예시</span>
-            <h4>방문 1,000건일 때<br>유효 상담</h4>
+            <h4>방문 1,000건일 때 <br>유효 상담</h4>
             <div class="jump"><strong data-count="12">0</strong><i aria-hidden="true">→</i><strong class="hi" data-count="18">0</strong><span>건</span></div>
             <p>상담 버튼 클릭 비율이 3% → 4.5%로 오르고, 그중 40%가 유효 상담이라고 가정한 값입니다.</p>
           </div>
@@ -439,8 +440,8 @@
             <span class="case-num" aria-hidden="true">04</span>
             <div>
               <p class="eyebrow">하나돈까스 · 가맹 모집 + 하돈 · 내일창업 LAB</p>
-              <h3 id="hana-title" class="reveal-text">예비 점주는 왜<br><em>문의하지 않을까?</em></h3>
-              <p class="case-q">목표는 가맹점 확대.<br>창업비와 운영 부담을 먼저 이해시키기.</p>
+              <h3 id="hana-title" class="reveal-text">예비 점주는 왜 <br><em>문의하지 않을까?</em></h3>
+              <p class="case-q">목표는 가맹점 확대. <br>창업비와 운영 부담을 먼저 이해시키기.</p>
             </div>
             <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
           </header>
@@ -449,14 +450,14 @@
             <div class="gallery-stage">
               <div class="browser"><span></span><span></span><span></span><em>hana · 가맹 랜딩 최종 수정본</em></div>
               <button type="button" class="gallery-main" data-lightbox aria-label="선택한 화면 크게 보기">
-                <img src="assets/hana-desktop.webp" width="1180" height="738" alt="하나돈까스 가맹 모집 랜딩 최종 수정본" loading="lazy">
+                <img src="assets/hana-desktop.webp" srcset="assets/hana-desktop-sm.webp 800w, assets/hana-desktop.webp 1180w" sizes="(max-width:720px) 92vw, 1320px" width="1180" height="738" alt="하나돈까스 가맹 모집 랜딩 최종 수정본" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="gallery-tabs" role="tablist" aria-label="하나돈까스 화면 선택">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/hana-desktop.webp" data-w="1180" data-h="738" data-alt="하나돈까스 가맹 랜딩 PC" data-cap="가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건"><img src="assets/hana-desktop.webp" alt="" loading="lazy"><span>가맹 랜딩</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/hana-mobile.webp" data-w="390" data-h="844" data-alt="하나돈까스 가맹 랜딩 모바일" data-cap="가맹 랜딩 모바일 화면" data-tall="1"><img src="assets/hana-mobile.webp" alt="" loading="lazy"><span>모바일</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/cro-desktop.webp" data-w="1180" data-h="738" data-alt="내일창업 LAB 교육 신청 화면" data-cap="내일창업 LAB v10.3 · 참여 목적을 먼저 고르는 신청 UX"><img src="assets/cro-desktop.webp" alt="" loading="lazy"><span>내일창업 LAB</span></button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/cro-mobile.webp" data-w="390" data-h="844" data-alt="내일창업 LAB 모바일" data-cap="내일창업 LAB 모바일 화면" data-tall="1"><img src="assets/cro-mobile.webp" alt="" loading="lazy"><span>LAB 모바일</span></button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/hana-desktop.webp" data-w="1180" data-h="738" data-alt="하나돈까스 가맹 랜딩 PC" data-cap="가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건"><img src="assets/hana-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>가맹 랜딩</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/hana-mobile.webp" data-w="390" data-h="844" data-alt="하나돈까스 가맹 랜딩 모바일" data-cap="가맹 랜딩 모바일 화면" data-tall="1"><img src="assets/hana-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>모바일</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/cro-desktop.webp" data-w="1180" data-h="738" data-alt="내일창업 LAB 교육 신청 화면" data-cap="내일창업 LAB v10.3 · 참여 목적을 먼저 고르는 신청 UX"><img src="assets/cro-desktop-sm.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>내일창업 LAB</span></button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/cro-mobile.webp" data-w="390" data-h="844" data-alt="내일창업 LAB 모바일" data-cap="내일창업 LAB 모바일 화면" data-tall="1"><img src="assets/cro-mobile.webp" alt="" loading="lazy" decoding="async" width="160" height="90"><span>LAB 모바일</span></button>
             </div>
             <p class="gallery-cap">가맹 랜딩 최종 수정본 · 브랜드 이력 옆에 창업 조건</p>
           </div>
@@ -483,22 +484,22 @@
               </div>
               <div class="close-bars" aria-hidden="true"><i style="--w:15.9%"></i><i style="--w:100%"></i></div>
               <div class="mini-stats">
-                <div><strong data-count="41">0</strong><span>v18 시험 이벤트 도착<br><small>PC·모바일 · 운영 상담 아님</small></span></div>
+                <div><strong data-count="41">0</strong><span>v18 시험 이벤트 도착 <br><small>PC·모바일 · 운영 상담 아님</small></span></div>
               </div>
               <figcaption><small>점주모집 보고서 7쪽 · 공정위 가맹정보 API(2024년 말) · 시험 수신은 2026-12-01 v18 보고</small></figcaption>
             </figure>
           </div>
 
           <ol class="story">
-            <li><i>조사</i><h4>점주는 브랜드명이<br>아닌 일반어로 검색</h4><p>‘브랜드+창업’은 월 10~30회, ‘창업박람회’는 월 4,160회 (보고서 3쪽).</p></li>
-            <li><i>선택</i><h4>‘싸고 작은’ 대신<br>‘오래 가는 창업’</h4><p>창업비 8,680만 원은 중간값보다 높아, 낮은 폐점률을 앞세웠습니다.</p></li>
-            <li><i>제작</i><h4>예비 점주 전용<br>가맹 랜딩</h4><p>브랜드 이력 옆에 <b>창업비·점주 사례·상담</b>. 창업비는 임대·권리금 별도.</p></li>
-            <li><i>계측</i><h4>성과 기준은<br>‘정보공개서 받은 사람’</h4><p>방문이 아닌 북극성 지표로 5단계 이벤트를 설계했습니다.</p></li>
+            <li><i>조사</i><h4>점주는 브랜드명이 <br>아닌 일반어로 검색</h4><p>‘브랜드+창업’은 월 10~30회, ‘창업박람회’는 월 4,160회 (보고서 3쪽).</p></li>
+            <li><i>선택</i><h4>‘싸고 작은’ 대신 <br>‘오래 가는 창업’</h4><p>창업비 8,680만 원은 중간값보다 높아, 낮은 폐점률을 앞세웠습니다.</p></li>
+            <li><i>제작</i><h4>예비 점주 전용 <br>가맹 랜딩</h4><p>브랜드 이력 옆에 <b>창업비·점주 사례·상담</b>. 창업비는 임대·권리금 별도.</p></li>
+            <li><i>계측</i><h4>성과 기준은 <br>‘정보공개서 받은 사람’</h4><p>방문이 아닌 북극성 지표로 5단계 이벤트를 설계했습니다.</p></li>
           </ol>
 
           <div class="scenario">
             <span class="tag t-assume">가정 · 신청 개선</span>
-            <h4>연락 시작 1,222건이 같고<br>신청률이 15%가 되면</h4>
+            <h4>연락 시작 1,222건이 같고 <br>신청률이 15%가 되면</h4>
             <div class="jump"><strong data-count="154">0</strong><i aria-hidden="true">→</i><strong class="hi">약 <span data-count="183">0</span></strong><span>건</span></div>
             <p>광고비를 늘리기 전에 신청서 칸 수를 줄이고, <b>신청 1시간 안 전화·문자 먼저</b> 응대 규칙을 제안했습니다.</p>
           </div>
@@ -528,8 +529,8 @@
       <div class="wrap measure-grid">
         <div class="measure-copy">
           <p class="eyebrow">GA4 · AMPLITUDE</p>
-          <h2 id="measurement-title" class="reveal-text">클릭, 접수, 취소는<br><em>각각</em> 기록합니다</h2>
-          <p>클릭은 의도, 서버 접수는 완료, 취소는 현재 상태.<br>버튼을 눌러 집계가 어떻게 바뀌는지 보세요.</p>
+          <h2 id="measurement-title" class="reveal-text">클릭, 접수, 취소는 <br><em>각각</em> 기록합니다</h2>
+          <p>클릭은 의도, 서버 접수는 완료, 취소는 현재 상태. <br>버튼을 눌러 집계가 어떻게 바뀌는지 보세요.</p>
           <p class="note">가상 신청 1건의 브라우저 데모 · 운영 데이터 전송 없음</p>
         </div>
         <div class="sim" aria-label="신청 상태 데모">

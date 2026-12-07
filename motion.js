@@ -153,6 +153,15 @@
   const stageInner = $('.stage-inner');
   const galleryMains = $$('.gallery-main');
   let lastY = scrollY, vel = 0;
+  let dirty = true;               // 스크롤·크기 변화가 있을 때만 위치 계산
+  let mWidths = [];               // 마퀴 폭은 크기 바뀔 때만 다시 잼
+  let marqueeOn = true;
+  const measure = () => { mWidths = marquees.map(t => t.scrollWidth / 2); dirty = true; };
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
+  const mWrap = $('.marquee-wrap');
+  if (mWrap) new IntersectionObserver(([e]) => { marqueeOn = e.isIntersecting; }).observe(mWrap);
 
   function onScroll() {
     const y = scrollY;
@@ -163,13 +172,14 @@
     else if (y < lastY - 6) nav.classList.remove('hide');
     vel = lerp(vel, y - lastY, .2);
     lastY = y;
+    dirty = true;
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   function frame() {
     // 가로 스크롤 공정 카드
-    if (!reduce && innerWidth > 720 && process) {
+    if (dirty && !reduce && innerWidth > 720 && process) {
       const r = process.getBoundingClientRect();
       const total = process.offsetHeight - innerHeight;
       const p = clamp(-r.top / total, 0, 1);
@@ -180,8 +190,8 @@
     // 속도 반응 마퀴
     if (!reduce) {
       const boost = 1 + Math.min(Math.abs(vel) * .12, 8);
-      marquees.forEach((t, i) => {
-        const w = t.scrollWidth / 2;
+      if (marqueeOn) marquees.forEach((t, i) => {
+        const w = mWidths[i] || 1;
         const dir = i % 2 ? 1 : -1;
         mPos[i] += dir * .6 * boost * (vel < 0 ? -1 : 1);
         if (mPos[i] <= -w) mPos[i] += w;
@@ -190,7 +200,7 @@
       });
       vel *= .92;
       // 갤러리 확대 → 원래 크기
-      galleryMains.forEach(g => {
+      if (dirty && innerWidth > 720) galleryMains.forEach(g => {
         const r = g.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) return;
         const p = clamp(1 - (r.top + r.height / 2) / innerHeight, 0, 1);
@@ -284,13 +294,13 @@
   if (cv) {
     const ctx = cv.getContext('2d');
     let W, H, dpr, pts = [], visible = true, t = 0;
-    const N = innerWidth < 720 ? 420 : 900;
+    const N = innerWidth < 720 ? 260 : 900;
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
       pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
     }
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, innerWidth < 720 ? 1.5 : 2);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -345,7 +355,7 @@
       setTimeout(() => {
         const n = new Image(); n.src = btn.dataset.src;
         const apply = () => {
-          img.src = btn.dataset.src; img.width = btn.dataset.w; img.height = btn.dataset.h; img.alt = btn.dataset.alt;
+          img.srcset = +btn.dataset.w > 700 ? `${btn.dataset.src.replace('.webp', '-sm.webp')} 800w, ${btn.dataset.src} ${btn.dataset.w}w` : ''; img.src = btn.dataset.src; img.width = btn.dataset.w; img.height = btn.dataset.h; img.alt = btn.dataset.alt;
           main.classList.toggle('tall', !!btn.dataset.tall);
           cap.textContent = btn.dataset.cap;
           requestAnimationFrame(() => main.classList.remove('swap'));
@@ -370,7 +380,7 @@
   $$('[data-lightbox]').forEach(b => b.addEventListener('click', () => {
     const im = $('img', b);
     lastFocus = b;
-    lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+    lbImg.src = im.getAttribute('src'); lbImg.alt = im.alt;
     lbCap.textContent = $('.gallery-cap', b.closest('.gallery'))?.textContent || im.alt;
     lb.hidden = false; body.style.overflow = 'hidden';
     $('.lb-close', lb).focus();
@@ -456,12 +466,12 @@
   const caseNums = cases.map(c => $('.case-num', c));
 
   function v2frame() {
+    // 속도 기울기 (마우스 기기만, 매 프레임 감쇠)
+    if (!reduce && fine) root.style.setProperty('--skew', clamp(vel * -.12, -3.5, 3.5).toFixed(2) + 'deg');
+    if (!dirty) { requestAnimationFrame(v2frame); return; }
     if (!reduce) {
-      // 히어로 이탈
-      const hp = clamp(scrollY / (innerHeight * .9), 0, 1);
-      heroEl.style.setProperty('--hp', hp.toFixed(3));
-      // 속도 기울기
-      root.style.setProperty('--skew', clamp(vel * -.18, -7, 7).toFixed(2) + 'deg');
+      // 히어로 이탈 (첫 화면 근처에서만)
+      if (scrollY < innerHeight * 1.3) heroEl.style.setProperty('--hp', clamp(scrollY / (innerHeight * .9), 0, 1).toFixed(3));
       // 사례 번호 시차
       cases.forEach((c, i) => {
         const r = c.getBoundingClientRect();
@@ -488,6 +498,7 @@
       const n = Math.round(p * fillWords.length);
       fillWords.forEach((w, i) => { w.classList.toggle('lit', i < n); w.classList.toggle('hot', i === n - 1 && p < 1); });
     }
+    dirty = false;
     requestAnimationFrame(v2frame);
   }
   requestAnimationFrame(v2frame);
@@ -610,7 +621,10 @@
     const sizeT = () => { tr.width = innerWidth; tr.height = innerHeight; };
     sizeT(); addEventListener('resize', sizeT);
     addEventListener('pointermove', e => { pts.push({ x: e.clientX, y: e.clientY, life: 1 }); if (pts.length > 40) pts.shift(); }, { passive: true });
+    let wasEmpty = false;
     const drawT = () => {
+      if (!pts.length) { if (!wasEmpty) { tc.clearRect(0, 0, tr.width, tr.height); wasEmpty = true; } requestAnimationFrame(drawT); return; }
+      wasEmpty = false;
       tc.clearRect(0, 0, tr.width, tr.height);
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];

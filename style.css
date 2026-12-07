@@ -1,4 +1,4 @@
-@font-face{font-family:Geist;src:url(assets/Geist.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url(assets/Geist.woff2) format("woff2"),url(assets/Geist.ttf) format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Noto Sans KR Local";src:url(assets/NotoSansKR.ttf) format("truetype");font-weight:100 900;font-display:swap}
 
 :root{
@@ -712,4 +712,52 @@ code{font:600 .88em ui-monospace,Consolas,monospace;padding:.1em .35em;border-ra
   .fill-text .fw{color:var(--text)}
   .wall-track{animation:none!important}
   .hero-copy{transform:none!important;opacity:1!important;filter:none!important}
+}
+
+/* ════════ v3 · 모바일 수정 · 성능 ════════ */
+.hero-index{position:relative;z-index:3}
+/* 터치 기기: 무거운 전체 화면 효과 끄기 */
+@media (hover:none),(max-width:720px){
+  .grain{display:none}
+  .aurora i{filter:none;opacity:.08;background:radial-gradient(circle,var(--amb,rgba(200,245,66,.5)) 0,transparent 65%);background-color:transparent;animation:none}
+  .hero-glow{filter:none;animation:none}
+  .nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,19,13,.94)}
+  .stage-chip{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,24,16,.92)}
+  .work-list strong,.case-head h3,.reveal-text{transform:none}
+}
+@media (max-width:720px){
+  /* 스크롤 시 히어로 카드가 아래 프로젝트 링크를 덮지 않게 */
+  .stage-card.s1,.stage-card.s2,.stage-card.s3,.stage-phone{transform:none}
+  .stage-card.s1{transform:translateZ(60px)}
+  .stage-phone{transform:translateZ(120px)}
+  .stage-inner{scale:1}
+  .hero-index{background:var(--bg)}
+  .hero-index a{min-height:4.6rem}
+  /* 손가락으로 누르기 쉬운 크기 */
+  .logo{padding:.6rem .4rem .6rem 0;min-width:44px;min-height:44px}
+  .nav nav a{padding:.75rem .1rem}
+  .text-link{display:inline-block;padding-block:.55rem}
+  .footer-row a{padding:.7rem 0}
+  /* 12px 이상 */
+  .tag{font-size:.78rem}
+  .browser em{font-size:.78rem}
+  .gallery-tabs button span{font-size:.78rem}
+  .mini-stats small,.kpi figcaption small,.fine{font-size:.78rem}
+  .funnel em{font-size:.76rem}
+  .ledger-bars li{font-size:.78rem}
+  /* 이미지 벽 2줄로 */
+  .wall .r3{display:none}
+  .wall-tilt{transform:rotateX(22deg) rotateZ(-8deg) translateY(var(--wy,0px))}
+  .wall-title span{mix-blend-mode:normal}
+  .motion .rv:not(.in){transform:translateY(24px)}
+  .fill-text{max-width:none}
+}
+/* 터치 기기에서 눌린 뒤 색이 남는 hover 상태 끄기 */
+@media (hover:none){
+  .work-list a:hover::before,.hero-index a:hover::before{transform:scaleX(0) scaleY(0)}
+  .work-list a:hover,.work-list a:hover i,.work-list a:hover span,.work-list a:hover b,.hero-index a:hover,.hero-index a:hover span,.hero-index a:hover i{color:inherit}
+  .work-list a:hover i,.hero-index a:hover i{color:var(--c)}
+  .work-list a:hover span,.hero-index a:hover span{color:var(--muted)}
+  .work-list a:hover strong{transform:none}
+  .work-list a:hover b{transform:none}
 }
