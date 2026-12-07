@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="preload" href="assets/Geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=motion-3">
-  <script src="motion.js?v=motion-3" defer></script>
+  <link rel="stylesheet" href="style.css?v=motion-4">
+  <script src="motion.js?v=motion-4" defer></script>
 </head>
 <body id="top" class="is-loading">
   <noscript><style>.loader,.curtain{display:none}body.is-loading{overflow:auto}.hero-copy>*,.hero-stage,.hero-index a,.period{opacity:1!important;transform:none!important}</style></noscript>
@@ -248,6 +248,42 @@
             <small>OROT G5-80 ‘주문단위모형’ M01–M02</small>
           </div>
 
+          <!-- FLOW:orot -->
+          <section class="pflow" aria-label="발표 흐름: 문제부터 가설까지">
+            <div class="flow-head rv"><span class="flow-kicker">PRESENTATION FLOW</span><h4>문제에서 가설까지, <em>7단계</em></h4><p>문제 → 원인 조사 → 시장조사 → 잘못된 길 → 개편 → 계측 → 가설. 단계마다 근거의 종류를 태그로 구분했습니다.</p></div>
+            <ol class="flow-steps">
+              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-assume">출발 가설</span><h5>장르 팬은 신곡을 못 찾고, <br>AI 창작자는 올릴 곳이 없다</h5><p>범용 스트리밍에서는 전자음악 신곡이 묻히고, AI로 만든 곡은 처음 공개할 자리가 마땅치 않다고 봤습니다.</p><small>OROT 기획 출발점 · 실제 수요는 미측정</small></div></li>
+              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>유통 문이 닫히고 있었다</h5><p>CD Baby·Bandcamp는 AI 생성 음악을 받지 않고, DistroKid·TuneCore는 조건을 붙여 받습니다. Spotify는 스팸성 대량 업로드를 걸러냅니다.</p><small>OROT 장부 ‘309차_유통사공식정책’ · ‘308차_시장공식자료’</small></div></li>
+              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>공급은 넘치고, <br>청취자는 품질을 걱정한다</h5><p>Deezer에는 2026년 6월 AI 곡이 신규 등록의 <b>50% 이상, 하루 약 9만 곡</b>이었습니다. Deezer·Ipsos 설문(9,000명)에서는 <b>80%가 AI 표시에 찬성하고 54%가 저품질을 걱정</b>했습니다. 스트리밍은 녹음음악 매출의 69.6%입니다.</p><small>‘308차_시장공식자료’ · IFPI GMR 2026 · 41개 플랫폼·7개국×4장르 정리</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">회고</span><h5>‘많이 올리게 해서 키우기’는 <br>틀린 방향이었다</h5><p>업로드 수와 무제한 요금으로 키우는 방식은 공급이 넘치는 시장에서 차별점이 되지 않습니다. 순서도 거꾸로였습니다. 기술 검증을 64차례(307~370차) 하는 동안 <b>사람이 심사한 곡은 0곡, 수요 실측도 0</b>이었습니다.</p><small>‘362차_요금제초안’ · ‘365차_원가수요검증’ · ‘370차_총괄’</small></div></li>
+              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>‘많이’가 아니라 <br>‘골라서 들려주는’ 플랫폼</h5><p>권리 11항목·음질 5항목 심사는 유료 회원도 건너뛸 수 없게 했습니다. 장르 4개에서 <b>찾자마자 바로 재생</b>되게 만들고, 제작 방식 표시·가짜 재생 금지·공정 차트를 원칙으로 정했습니다.</p><small>‘362차_요금제초안’ 고정 원칙 · 개편 화면 3장</small></div></li>
+              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-test">설계 · 미수집</span><h5>GA4는 유입, <br>Amplitude는 첫 재생부터</h5><p>GA4로는 광고 소재별 유입(UTM)부터 장르 랜딩 도착까지 봅니다. Amplitude로는 청취자의 <code>genre_viewed</code> → <code>first_valid_play</code> → 7일 재청취를, 창작자의 <code>track_submitted</code> → <code>rights_approved</code> → <code>published</code>를 봅니다. 출시 보류(0/8) 상태라 <b>실데이터는 아직 없습니다</b>.</p><small>계측 설계안 · 출시 기준 0/8 NO_GO</small></div></li>
+              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>다음에 확인할 세 가지</h5><p>① 장르형 소재가 곡명형보다 첫 재생 전환이 높다. ② 5곡 묶음 주문은 단품과 달리 주문당 돈이 남는다(+$0.55 vs −$0.13). ③ 제작 방식을 표시해도 이탈이 늘지 않는다.</p><small>G5-80 ‘주문단위모형’ M01–M02 · 가정</small></div></li>
+            </ol>
+            <details class="more script">
+              <summary><span><b class="mic" aria-hidden="true"></b>발표 대본 · 단계별로 말할 문장</span><i aria-hidden="true"></i></summary>
+              <div class="more-body">
+                <ol class="lines">
+                  <li><em>01 · 문제</em><p>“전자음악 팬은 범용 스트리밍에서 신곡을 찾기 어렵고, AI로 곡을 만드는 사람은 첫 곡을 올릴 곳이 마땅치 않다. 이게 출발점이었습니다.”</p></li>
+                  <li><em>02 · 원인 조사</em><p>“그래서 유통사 정책부터 봤습니다. CD Baby와 Bandcamp는 AI 음악을 받지 않고, Spotify는 대량 업로드를 추천에서 걸러냅니다.”</p></li>
+                  <li><em>03 · 시장조사</em><p>“시장은 공급 과잉이었습니다. Deezer에만 하루 약 9만 곡, 신규 등록의 절반 이상이 AI 곡이었고, 청취자 80%는 AI 표시를 원했습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“솔직히 처음엔 업로드를 많이 받아서 키우려 했습니다. 하지만 넘치는 시장에서 ‘많이’는 차별점이 아니었고, 기술 검증만 64차례 하는 동안 실제 심사와 수요 측정은 0이었습니다. 순서가 틀렸다는 걸 인정했습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“그래서 ‘골라서 들려주는’ 플랫폼으로 바꿨습니다. 권리·음질 심사는 돈을 내도 건너뛸 수 없고, 장르 4개에서 바로 재생되게 했습니다.”</p></li>
+                  <li><em>06 · 계측</em><p>“측정은 GA4로 광고 소재별 유입을, Amplitude로 첫 재생과 7일 재청취를 보도록 이벤트를 설계했습니다. 아직 출시 전이라 실제 데이터는 없다고 분명히 말씀드립니다.”</p></li>
+                  <li><em>07 · 가설</em><p>“다음 실험은 장르형 소재 대 곡명형 소재, 그리고 5곡 묶음 판매입니다. 묶음은 결제 고정비를 다섯 곡이 나눠서 주문당 55센트가 남는다는 계산입니다.”</p></li>
+                </ol>
+                <p class="warn"><b>말하지 않을 것</b> 청취 수·순위·매출 실적. 82/82는 격리 테스트, 0/8은 출시 기준이라 섞어 말하지 않습니다.</p>
+                <div class="qa"><h6>예상 질문과 답</h6>
+                  <dl>
+                    <dt>Q. 실제 사용자 데이터가 있나요?</dt><dd>없습니다. 출시 기준 8개 중 0개 통과라 공개 전입니다. 그래서 결과 대신 측정 설계와 첫 실험을 준비했습니다.</dd>
+                    <dt>Q. AI 음악인데 왜 심사를 엄격하게 하나요?</dt><dd>AI 곡이 넘치는 시장에선 품질이 곧 차별점이기 때문입니다. 청취자 54%가 저품질을 걱정합니다.</dd>
+                  </dl>
+                </div>
+              </div>
+            </details>
+          </section>
+          <!-- /FLOW -->
+
           <details class="more">
             <summary><span>다음 실험 · 아티스트 마케팅 측정</span><i aria-hidden="true"></i></summary>
             <div class="more-body">
@@ -329,6 +365,42 @@
             <p>조회수 직접 정산은 두 경우 모두 <b>0원</b>으로 잡았습니다. 신규 해외 계정의 정산 자격이 확인되지 않았기 때문입니다.</p>
             <small>9차 장부 ‘수익화 승인 게이트’ 원칙 · 건수·단가는 예시</small>
           </div>
+
+          <!-- FLOW:global -->
+          <section class="pflow" aria-label="발표 흐름: 문제부터 가설까지">
+            <div class="flow-head rv"><span class="flow-kicker">PRESENTATION FLOW</span><h4>문제에서 가설까지, <em>7단계</em></h4><p>문제 → 원인 조사 → 시장조사 → 잘못된 길 → 개편 → 계측 → 가설. 단계마다 근거의 종류를 태그로 구분했습니다.</p></div>
+            <ol class="flow-steps">
+              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-assume">출발 가설</span><h5>번역 카드뉴스를 자동으로 <br>많이 올리면 돈이 될까?</h5><p>해외 뉴스를 요약·번역한 카드뉴스를 n8n으로 대량 게시하고, 조회수 정산으로 수익을 내는 구조를 먼저 떠올렸습니다.</p><small>글로벌 카드뉴스 초기 구상</small></div></li>
+              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>플랫폼 규칙이 <br>그 길을 막고 있었다</h5><p>Meta는 2026년 3월부터 베끼거나 살짝 고친 콘텐츠를 추천과 수익화에서 불리하게 다룹니다. 4개국 신규 계정의 조회수 정산 자격은 확인되지 않았고, <b>정산 자격이 확인된 계정은 0개</b>였습니다.</p><small>9차 장부 ‘8차 수익정책 검증’ · ‘8차 결정 요약’</small></div></li>
+              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>4개국 8개 세부시장을 <br>같은 기준으로 비교</h5><p>광고 잠재 도달은 브라질 147M·인도네시아 108M·멕시코 53.6M·필리핀 26.9M입니다. 하지만 뉴스를 피하는 사람도 <b>37~51%</b>였고, 멕시코는 소비자보호원(PROFECO)이 같은 가격 정보를 이미 SNS에 올리고 있었습니다.</p><small>9차 장부 ‘출처 등록부’ · Reuters DNR 2026 · ‘8차 1차근거 감사’</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">판단</span><h5>번역 대량 발행 + 조회수 수익은 <br>막다른 길</h5><p>원본성 정책, 정산 자격, 기존 경쟁 세 곳이 모두 막혀 있었습니다. 멕시코 가격 정보는 ‘경쟁이 적다’는 가설을 철회했습니다. 광고 잠재 도달은 실제 독자 수가 아니었습니다.</p><small>‘8차 1차근거 감사’ · ‘시작 안내’</small></div></li>
+              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작 · 오프라인 QA</span><h5>공식 원문 해설 + <br>사람 승인 + 협찬 모델</h5><p>브라질 PROCON-SP 같은 공식 가격 조사를 직접 해설하고, 발표일·시행일 캘린더로 미리 준비합니다. 텔레그램에서 사람이 한 번 승인해야 게시되고, 조회수 수익은 <b>0원</b>으로 잡았습니다. v0.5 테스트 86개 통과, 데모 카드 4장.</p><small>v0.5 개발 기록 · n8n 승인 흐름(비활성)</small></div></li>
+              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-test">설계 · 미수집</span><h5>인사이트는 저장·공유, <br>GA4는 링크 이후</h5><p>Instagram 인사이트로 <b>도달 대비 저장·공유</b>를, 프로필 링크 UTM으로 GA4 유입을, n8n 승인 기록으로 승인율·검수 시간을 봅니다. 근거가 부족해 계정 개설을 보류했기 때문에 <b>실측은 0건</b>입니다.</p><small>9차 장부 ‘디자인 실험’ · ‘9차 의사결정 감사’</small></div></li>
+              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>진입 전에 통과할 관문</h5><p>① 변경점·조사일을 강조한 가격표가 고정 가격표보다 7일 재열람이 높다. ② 독자에게 미치는 영향을 앞세운 표지가 사실만 전하는 표지보다 저장률이 높다. 수요·경쟁 공백·광고주 구매 의사·권리 4가지를 모두 채워야 진입합니다.</p><small>‘디자인 실험’ · ‘시작 안내’ 통과 기준 · 미검증</small></div></li>
+            </ol>
+            <details class="more script">
+              <summary><span><b class="mic" aria-hidden="true"></b>발표 대본 · 단계별로 말할 문장</span><i aria-hidden="true"></i></summary>
+              <div class="more-body">
+                <ol class="lines">
+                  <li><em>01 · 문제</em><p>“처음엔 해외 뉴스를 번역한 카드뉴스를 자동으로 많이 올려서 조회수로 돈을 벌 수 있지 않을까 생각했습니다.”</p></li>
+                  <li><em>02 · 원인 조사</em><p>“그런데 Meta 공식 정책을 확인해 보니, 2026년부터 베끼거나 살짝 고친 콘텐츠는 추천과 수익에서 불리했고, 조회수 정산 자격이 확인된 계정은 하나도 없었습니다.”</p></li>
+                  <li><em>03 · 시장조사</em><p>“4개국 8개 시장을 같은 기준으로 비교했습니다. 잠재 도달은 브라질이 1억 4,700만으로 가장 컸지만, 뉴스를 피하는 사람도 37에서 51%였고, 멕시코는 정부기관이 같은 정보를 이미 올리고 있었습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“결론은, 번역 대량 발행에 조회수 수익이라는 처음 구조가 정책, 자격, 경쟁 세 군데서 다 막혀 있다는 것이었습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“그래서 공식 원문을 직접 해설하는 카드로 바꾸고, 사람이 텔레그램으로 승인해야만 게시되게 설계했습니다. 수익은 조회수가 아니라 협찬 기준으로 보고, 조회수 수익은 0원으로 잡았습니다.”</p></li>
+                  <li><em>06 · 계측</em><p>“측정은 인스타 인사이트의 저장률·공유율, 링크 이후는 GA4, 운영은 n8n 승인 기록으로 보도록 설계했습니다. 계정은 근거가 부족해 일부러 열지 않았고, 실측은 아직 없습니다.”</p></li>
+                  <li><em>07 · 가설</em><p>“첫 실험은 ‘변경점과 조사일을 강조한 가격표가 다시 보는 사람을 늘리는가’이고, 네 가지 관문을 다 통과해야 진입한다는 기준을 먼저 정했습니다.”</p></li>
+                </ol>
+                <p class="warn"><b>말하지 않을 것</b> 실제 게시 수·협찬 매출·조회수. 147M은 광고 잠재 도달이지 독자 수가 아닙니다.</p>
+                <div class="qa"><h6>예상 질문과 답</h6>
+                  <dl>
+                    <dt>Q. 결국 아무것도 안 한 것 아닌가요?</dt><dd>근거를 가지고 ‘지금은 진입하지 않는다’고 결정한 것이 결과입니다. 대신 승인형 자동화는 오프라인 테스트 86개까지 만들어 두었습니다.</dd>
+                    <dt>Q. 왜 브라질 생활비인가요?</dt><dd>잠재 도달이 가장 크고, PROCON-SP 공식 가격 조사를 반복해서 쓸 수 있어 원본 해설 콘텐츠를 만들기 좋았기 때문입니다.</dd>
+                  </dl>
+                </div>
+              </div>
+            </details>
+          </section>
+          <!-- /FLOW -->
 
           <details class="more">
             <summary><span>다음 실험 · 수익화 통과 기준</span><i aria-hidden="true"></i></summary>
@@ -423,6 +495,42 @@
             <p>상담 버튼 클릭 비율이 3% → 4.5%로 오르고, 그중 40%가 유효 상담이라고 가정한 값입니다.</p>
           </div>
 
+          <!-- FLOW:clinic -->
+          <section class="pflow" aria-label="발표 흐름: 문제부터 가설까지">
+            <div class="flow-head rv"><span class="flow-kicker">PRESENTATION FLOW</span><h4>문제에서 가설까지, <em>7단계</em></h4><p>문제 → 원인 조사 → 시장조사 → 잘못된 길 → 개편 → 계측 → 가설. 단계마다 근거의 종류를 태그로 구분했습니다.</p></div>
+            <ol class="flow-steps">
+              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-research">문제 정의</span><h5>원장 이력·진료·방송·상담이 <br>흩어져 있었다</h5><p>기존 사이트에서는 40~60대 방문자가 증상을 찾고, 믿을 근거를 보고, 전화하기까지 여러 곳을 헤매야 했습니다.</p><small>프로젝트 결정 기록 · 포트폴리오 마스터</small></div></li>
+              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>어른들이 웹에서 <br>어려워하는 것</h5><p>작은 글자, 아이콘만 있는 버튼, 깊은 메뉴, 흐린 색 대비. W3C의 고령 사용자 가이드를 기준으로 삼았습니다. 모든 환자의 시선이 같다고 단정하지는 않았습니다.</p><small>결정 기록 · W3C WAI Older Users</small></div></li>
+              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>경쟁 사이트에서 <br>하나씩 배운 것</h5><p>초기 레퍼런스 12장과 후속 7곳, 부산의 직접 경쟁 병원까지 봤습니다. 원장 브랜드는 하우림, 예약 접근은 자생, 질환별 영상 연결은 사람과에서 배웠습니다. 원장 YouTube에는 방송출연 29개 등 재생목록이 이미 있었습니다.</p><small>결정 기록 · 재생목록 수는 중복 가능해 합산하지 않음</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">반복 수정</span><h5>경쟁사 따라 하기와 <br>‘일부만 커지는’ 글자 확대</h5><p>처음엔 경쟁사처럼 상단 가로 메뉴와 퀵메뉴를 제안했다가 고쳤습니다. V2는 화면이 너무 크고 줄바꿈이 이상했으며, 개발용 문구가 환자 화면에 보였습니다. V4는 글자를 키우면 일부만 커졌습니다.</p><small>결정 기록 V1→V5</small></div></li>
+              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>왼쪽 큰 메뉴 · 가운데 내용 <br>· 오른쪽 상담 버튼</h5><p>메뉴는 4그룹으로 묶고, <b>증상 → 원장 설명 영상 → 전화·예약</b>을 한 흐름으로 이었습니다. 글자 확대는 화면 전체가 함께 125% 커지게 바꿨고, 모바일은 하단에 상담 버튼을 고정했습니다.</p><small>V5 반영 · v9 화면</small></div></li>
+              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-qa">QA 실측 · GA4 설계</span><h5>V5 QA는 실측, <br>GA4는 설계</h5><p>V5 브라우저 QA에서 <b>14개 요소가 1.25배로 커지고, 6개 화면에서 가로 넘침이 없음</b>을 확인했습니다. GA4에는 <code>symptom_selected</code> · <code>video_played</code> · <code>phone_click</code> · <code>reservation_click</code>을, 개인정보 없는 상담 원장에는 유효 상담 여부를 남기도록 설계했습니다. 운영 데이터는 없습니다.</p><small>V5 브라우저 QA 기록 · 계측 설계안</small></div></li>
+              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>상담 버튼 클릭률이 <br>3% → 4.5%가 되면</h5><p>방문 1,000건, 클릭 뒤 유효 상담 40%가 같다고 두면 유효 상담은 <b>12건 → 18건</b>입니다. 같은 기간·같은 유입에서 개편 전후를 비교해 확인합니다.</p><small>설명용 민감도 · 가정</small></div></li>
+            </ol>
+            <details class="more script">
+              <summary><span><b class="mic" aria-hidden="true"></b>발표 대본 · 단계별로 말할 문장</span><i aria-hidden="true"></i></summary>
+              <div class="more-body">
+                <ol class="lines">
+                  <li><em>01 · 문제</em><p>“온지는 원장님 이력, 진료 정보, 방송, 상담 버튼이 여기저기 흩어져 있어서, 40~60대 환자가 전화까지 가기 어려운 구조였습니다.”</p></li>
+                  <li><em>02 · 원인 조사</em><p>“어른들이 웹에서 뭘 어려워하는지부터 봤습니다. 작은 글자, 아이콘만 있는 버튼, 깊은 메뉴였습니다.”</p></li>
+                  <li><em>03 · 시장조사</em><p>“경쟁 병원 사이트를 비교해서 원장 브랜드는 하우림, 예약은 자생, 질환별 영상은 사람과에서 배웠습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“처음엔 저도 경쟁사처럼 상단 메뉴를 제안했고, 글자가 너무 커지거나 일부만 커지는 문제가 있었습니다. 피드백을 받아 다섯 번 고쳤습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“최종적으로 왼쪽 큰 메뉴, 가운데 내용, 오른쪽 상담 버튼으로 나누고, 증상에서 원장 영상, 전화까지 한 흐름으로 묶었습니다.”</p></li>
+                  <li><em>06 · 계측</em><p>“V5에서 글자 확대가 14개 요소에 다 적용되고 6개 화면에서 넘치지 않는 건 직접 확인했습니다. 상담 클릭은 GA4 이벤트로 설계했지만 아직 운영 데이터는 없습니다.”</p></li>
+                  <li><em>07 · 가설</em><p>“가설은 상담 버튼 클릭률이 3%에서 4.5%로 오르면 유효 상담이 천 명당 12건에서 18건이 된다는 것이고, 개편 전후 비교로 확인할 계획입니다.”</p></li>
+                </ol>
+                <p class="warn"><b>말하지 않을 것</b> 예약·상담이 늘었다는 결과. V5 QA와 v9 화면은 다른 버전이고, 실제 환자 테스트는 아직입니다.</p>
+                <div class="qa"><h6>예상 질문과 답</h6>
+                  <dl>
+                    <dt>Q. 실제 환자에게 테스트했나요?</dt><dd>아직입니다. 브라우저 QA까지 했고, 200% 확대·키보드 테스트와 실제 환자 평가는 남아 있습니다.</dd>
+                    <dt>Q. 왜 왼쪽 메뉴인가요?</dt><dd>큰 글자 메뉴를 한눈에 보이게 하면서 상담 버튼은 오른쪽에 늘 보이게 나누려고 했습니다. 다만 모든 환자의 시선이 같다고 단정하지는 않습니다.</dd>
+                  </dl>
+                </div>
+              </div>
+            </details>
+          </section>
+          <!-- /FLOW -->
+
           <details class="more">
             <summary><span>다음 실험 · 판정 기준</span><i aria-hidden="true"></i></summary>
             <div class="more-body">
@@ -503,6 +611,42 @@
             <div class="jump"><strong data-count="154">0</strong><i aria-hidden="true">→</i><strong class="hi">약 <span data-count="183">0</span></strong><span>건</span></div>
             <p>광고비를 늘리기 전에 신청서 칸 수를 줄이고, <b>신청 1시간 안 전화·문자 먼저</b> 응대 규칙을 제안했습니다.</p>
           </div>
+
+          <!-- FLOW:hana -->
+          <section class="pflow" aria-label="발표 흐름: 문제부터 가설까지">
+            <div class="flow-head rv"><span class="flow-kicker">PRESENTATION FLOW</span><h4>문제에서 가설까지, <em>7단계</em></h4><p>문제 → 원인 조사 → 시장조사 → 잘못된 길 → 개편 → 계측 → 가설. 단계마다 근거의 종류를 태그로 구분했습니다.</p></div>
+            <ol class="flow-steps">
+              <li class="fs rv" style="--d:0s"><div class="fs-n"><b>01</b><span>문제</span></div><div class="fs-body"><span class="tag t-research">문제 정의</span><h5>8,680만 원짜리 결정에 <br>단계가 하나뿐</h5><p>목표는 가맹점 확대였습니다. 그런데 홈페이지는 처음 온 사람에게 곧바로 ‘가맹 상담 신청’만 요구했습니다. 부담을 느낀 사람은 연락처 없이 떠납니다.</p><small>점주모집 보고서 3차 · 수정판 PPT</small></div></li>
+              <li class="fs rv" style="--d:.08s"><div class="fs-n"><b>02</b><span>원인 조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>아무도 하나돈까스를 <br>검색하지 않았다</h5><p>‘하나돈까스창업’은 월 <b>10회</b>, ‘창업박람회’는 <b>4,160회</b>로 416배 차이였습니다. 언론 기사 0건, 점주 영상 0편, 인스타 팔로워 275명. 홈페이지 문구는 대부분 이미지라 검색에 잡히지 않았습니다.</p><small>보고서 3차 · 네이버 검색광고 키워드 조회 2026.11</small></div></li>
+              <li class="fs rv" style="--d:.16s"><div class="fs-n"><b>03</b><span>시장조사</span></div><div class="fs-body"><span class="tag t-research">조사</span><h5>경쟁사는 최고 매출, <br>우리는 낮은 폐점률</h5><p>돈까스 가맹은 117개 브랜드·2,909곳. 대부분 공시 평균의 2~3배인 최고 매장 매출을 앞세웁니다. 하나돈까스 폐점률은 <b>3.4%</b>(60곳 중간값 12.7%, 시장 21.4%). 신규 개점은 942곳에서 508곳으로 줄었고, 핵심 고객은 퇴직을 앞둔 50대 부부입니다.</p><small>보고서 3차 · 공정위 가맹사업 정보 2024년 말</small></div></li>
+              <li class="fs rv" style="--d:.24s"><div class="fs-n"><b>04</b><span>잘못된 길</span></div><div class="fs-body"><span class="tag t-dummy">판단</span><h5>경쟁사처럼 큰 숫자를 <br>앞세우면 안 됐다</h5><p>기존 홈페이지는 ‘월매출 4천만 원 이상’과 본점 월 1.6~2.1억 원을 보여 줬습니다. 공시 평균은 월 약 3,390만 원이라 본점 숫자는 평균의 5~6배입니다. 창업비도 9,400만 원과 공시 8,680만 원의 기준 차이를 밝히지 않았습니다.</p><small>보고서 3차</small></div></li>
+              <li class="fs rv" style="--d:.32s"><div class="fs-n"><b>05</b><span>개편</span></div><div class="fs-body"><span class="tag t-qa">제작</span><h5>‘오래 가는 창업’ + <br>작은 ‘예’부터 쌓는 랜딩</h5><p><b>무료 비교 리포트 → 본점·공장 견학 → 상담 → 계약</b> 순서로 문턱을 낮췄습니다. 14개 섹션의 텍스트 랜딩, 타깃 3종(퇴직 부부·업종 전환·지인 소개), 창업비 두 기준 동시 공개. 광고는 클릭당 4,440원인 ‘부산창업박람회’처럼 싼 검색어부터 시작합니다.</p><small>수정판 PPT · 보고서 3차</small></div></li>
+              <li class="fs rv" style="--d:.4s"><div class="fs-n"><b>06</b><span>계측</span></div><div class="fs-body"><span class="tag t-dummy">시험 수신 · 더미 데이터</span><h5>Amplitude 핵심 지표 <br>‘정보공개서 받은 사람’</h5><p>v18에 Amplitude를 설치해 PC·모바일 <b>시험 이벤트 41개 도착</b>을 확인했습니다. 60일 더미로 읽어 보니 연락 시작 1,222 → 신청 154(<b>12.6%</b>)가 가장 큰 구멍이었고, 신청 비율은 점주 추천 5.3% vs 메타 광고 0.9%였습니다.</p><small>v18 측정 보고 · 더미 데이터, 실제 성과 아님</small></div></li>
+              <li class="fs rv" style="--d:.48s"><div class="fs-n"><b>07</b><span>가설</span></div><div class="fs-body"><span class="tag t-assume">가설</span><h5>신청서를 줄이고 <br>1시간 안에 연락하면</h5><p>신청률이 12.6%에서 15%가 되면 같은 유입에서 <b>154건 → 약 183건</b>입니다. 메타 광고 예산 30%를 4주간 점주 추천·매장 QR로 옮겨 신청당 비용도 비교합니다. 3개월 시범 뒤 예산을 다시 정합니다.</p><small>v18 보고 결정 요청 · 보고서 3차 · 가정</small></div></li>
+            </ol>
+            <details class="more script">
+              <summary><span><b class="mic" aria-hidden="true"></b>발표 대본 · 단계별로 말할 문장</span><i aria-hidden="true"></i></summary>
+              <div class="more-body">
+                <ol class="lines">
+                  <li><em>01 · 문제</em><p>“하나돈까스 목표는 가맹점 확대였는데, 홈페이지는 처음 온 사람에게 바로 ‘상담 신청’만 요구했습니다. 8,680만 원이 드는 결정을 한 번에 하라는 구조였습니다.”</p></li>
+                  <li><em>02 · 원인 조사</em><p>“검색 데이터를 보니 ‘하나돈까스창업’은 한 달에 10번, ‘창업박람회’는 4,160번이었습니다. 예비 점주는 브랜드명이 아니라 일반 검색어로 찾는데, 그 길목에 하나돈까스가 없었습니다.”</p></li>
+                  <li><em>03 · 시장조사</em><p>“경쟁사 대부분은 공시 평균의 2~3배 되는 최고 매장 매출을 앞세웠습니다. 반면 하나돈까스는 폐점률 3.4%로, 시장 21.4%의 약 6분의 1이었습니다.”</p></li>
+                  <li><em>04 · 잘못된 길</em><p>“기존 홈페이지도 본점 매출처럼 큰 숫자를 쓰고 있었는데, 이건 평균의 5~6배라 오히려 신뢰를 깎는 방향이었습니다.”</p></li>
+                  <li><em>05 · 개편</em><p>“그래서 ‘오래 가는 창업’으로 메시지를 바꾸고, 무료 비교 리포트, 공장 견학, 상담 순서로 작은 ‘예’부터 쌓는 랜딩을 만들었습니다. 창업비도 숨기지 않고 두 기준을 함께 공개했습니다.”</p></li>
+                  <li><em>06 · 계측</em><p>“Amplitude를 v18에 설치해 시험 이벤트 41개가 들어오는 걸 확인했고, 60일 더미 데이터로 보니 연락 시작에서 신청으로 넘어가는 12.6%가 가장 큰 구멍이었습니다. 실제 성과가 아닌 더미라는 점을 먼저 밝힙니다.”</p></li>
+                  <li><em>07 · 가설</em><p>“그래서 신청서 칸을 줄이고 1시간 안에 연락하면 신청률이 15%까지 오를 것이라는 가설을 세웠고, 같은 유입이면 154건이 약 183건이 됩니다. 3개월 시범으로 확인할 계획입니다.”</p></li>
+                </ol>
+                <p class="warn"><b>말하지 않을 것</b> 더미 퍼널을 실적처럼 말하지 않습니다. 평균 매출은 점주 소득이 아니고, 41개는 시험 이벤트이지 상담 건수가 아닙니다.</p>
+                <div class="qa"><h6>예상 질문과 답</h6>
+                  <dl>
+                    <dt>Q. 실제로 가맹 문의가 늘었나요?</dt><dd>아직 모릅니다. 상담 접수처가 본사와 연결되지 않은 상태라, 먼저 연결과 응대 규칙을 결정 요청으로 올렸습니다.</dd>
+                    <dt>Q. 왜 폐점률을 내세웠나요?</dt><dd>예비 점주가 가장 두려워하는 게 폐점이고, 경쟁사가 쓰기 어려운 공식 숫자라서입니다.</dd>
+                  </dl>
+                </div>
+              </div>
+            </details>
+          </section>
+          <!-- /FLOW -->
 
           <div class="subs">
             <details class="more" id="hadon">

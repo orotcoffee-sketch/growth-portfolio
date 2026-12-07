@@ -110,7 +110,7 @@
       io.unobserve(el);
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: .08 });
-  $$('.reveal-text, .rv, .gallery-stage, .kpi, .story, .scenario, .mini-stats, .jump').forEach(el => io.observe(el));
+  $$('.reveal-text, .rv, .gallery-stage, .kpi, .story, .scenario, .mini-stats, .jump, .flow-steps').forEach(el => io.observe(el));
   if (reduce || !('IntersectionObserver' in window)) $$('[data-count]').forEach(countUp);
 
   /* ---------- n8n 흐름 순차 점등 ---------- */
