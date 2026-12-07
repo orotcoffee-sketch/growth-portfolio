@@ -11,11 +11,14 @@
   if (!reduce) body.classList.add('motion');
   let wakeTrail = null;            // 커서 잔상 루프를 깨우는 함수 (아래에서 채움)
 
+  // 화면 낭독기용 숨은 글자: span·p에 aria-label을 붙이는 대신 글자를 그대로 둠
+  const srText = t => { const s = document.createElement('span'); s.className = 'sr'; s.textContent = t; return s; };
+
   /* ---------- 글자 쪼개기 ---------- */
   $$('.split').forEach(el => {
     const text = el.textContent;
-    el.setAttribute('aria-label', text);
     el.textContent = '';
+    el.appendChild(srText(text));
     let i = 0;
     for (const ch of text) {
       const s = document.createElement('span');
@@ -62,12 +65,10 @@
   if (reduce) { finishLoad(); }
   else {
     const start = performance.now();
-    const DUR = 1100;
-    let loadedWin = document.readyState === 'complete';
-    addEventListener('load', () => { loadedWin = true; });
+    const DUR = 750;
     const tick = now => {
       const t = clamp((now - start) / DUR, 0, 1);
-      const cap = loadedWin || now - start > 2600 ? 1 : .9;
+      const cap = 1; // 첫 화면 글자는 이미 준비됨: 이미지 다운로드를 기다리지 않음
       const p = Math.min(cap, 1 - Math.pow(1 - t, 3));
       num.textContent = Math.round(p * 100);
       // width 대신 transform: 레이아웃 계산 없이 막대만 늘어남
@@ -75,7 +76,7 @@
       if (p < 1) requestAnimationFrame(tick); else setTimeout(finishLoad, 150);
     };
     requestAnimationFrame(tick);
-    setTimeout(finishLoad, 3200); // rAF가 멈춘 탭에서도 로딩 화면이 남지 않게
+    setTimeout(finishLoad, 1600); // rAF가 멈춘 탭에서도 로딩 화면이 남지 않게
   }
 
   /* ---------- 숫자 올라가기 ---------- */
@@ -164,9 +165,12 @@
     if (process) { procTotal = Math.max(1, process.offsetHeight - innerHeight); trackDist = track.scrollWidth - innerWidth; }
     dirty = true;
   };
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  measure();
+  // 시작할 때 강제 레이아웃을 피하려고 첫 그리기 뒤에 잼, 크기 변경은 묶어서 한 번만
+  const afterPaint = fn => requestAnimationFrame(() => setTimeout(fn, 0));
+  let rsT = 0;
+  addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(measure, 120); });
+  addEventListener('load', () => afterPaint(measure));
+  afterPaint(measure);
   const mWrap = $('.marquee-wrap');
   if (mWrap) new IntersectionObserver(([e]) => { marqueeOn = e.isIntersecting; }).observe(mWrap);
 
@@ -490,8 +494,9 @@
   let fillWords = [];
   if (fill) {
     const words = fill.textContent.trim().split(/\s+/);
-    fill.setAttribute('aria-label', fill.textContent.trim());
+    const full = fill.textContent.trim();
     fill.innerHTML = words.map(w => `<span class="fw" aria-hidden="true">${w.replace(/[&<>]/g, '')}</span>`).join(' ');
+    fill.prepend(srText(full));
     fillWords = $$('.fw', fill);
   }
   const statement = $('.statement');
@@ -503,7 +508,7 @@
   const skewEls = fine && !reduce ? $$('.work-list strong, .case-head h3, .reveal-text') : [];
   let skewNow = 0, stmtH = 1, litN = -1, hotN = -1, lastHp = -1;
   const measureV2 = () => { if (statement) stmtH = Math.max(1, statement.offsetHeight - innerHeight * .9); };
-  measureV2(); addEventListener('resize', measureV2); addEventListener('load', measureV2);
+  afterPaint(measureV2); addEventListener('resize', () => setTimeout(measureV2, 120)); addEventListener('load', () => afterPaint(measureV2));
   v2 = {
     read(H) {
       const y = scrollY;
@@ -621,7 +626,7 @@
   const kin = $('.kinetic');
   if (kin) {
     let k = 0;
-    $$('span', kin).forEach(sp => {
+    $$(':scope > span:not(.sr)', kin).forEach(sp => {
       sp.innerHTML = [...sp.textContent].map(ch => `<span class="k" style="--i:${k++}">${ch}</span>`).join('');
     });
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { kin.classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe(kin);

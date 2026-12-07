@@ -917,3 +917,6 @@ code{font:600 .88em ui-monospace,Consolas,monospace;padding:.1em .35em;border-ra
   .flow-steps::after{transform:none;transition:none}
   .more.script .mic{animation:none}
 }
+
+/* v7 접근성: 화면 낭독기 전용 글자 */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
