@@ -9,6 +9,7 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   if (!reduce) body.classList.add('motion');
+  let wakeTrail = null;            // 커서 잔상 루프를 깨우는 함수 (아래에서 채움)
 
   /* ---------- 글자 쪼개기 ---------- */
   $$('.split').forEach(el => {
@@ -156,7 +157,13 @@
   let dirty = true;               // 스크롤·크기 변화가 있을 때만 위치 계산
   let mWidths = [];               // 마퀴 폭은 크기 바뀔 때만 다시 잼
   let marqueeOn = true;
-  const measure = () => { mWidths = marquees.map(t => t.scrollWidth / 2); dirty = true; };
+  let procTotal = 1, trackDist = 0; // 공정 카드 길이도 크기 바뀔 때만
+  const progressBar = $('.progress');
+  const measure = () => {
+    mWidths = marquees.map(t => t.scrollWidth / 2);
+    if (process) { procTotal = Math.max(1, process.offsetHeight - innerHeight); trackDist = track.scrollWidth - innerWidth; }
+    dirty = true;
+  };
   addEventListener('resize', measure);
   addEventListener('load', measure);
   measure();
@@ -166,7 +173,8 @@
   function onScroll() {
     const y = scrollY;
     const max = root.scrollHeight - innerHeight;
-    root.style.setProperty('--progress', max > 0 ? y / max : 0);
+    // 문서 전체가 아니라 진행 막대에만 값을 줘서 스타일 재계산 범위를 줄임
+    if (progressBar) progressBar.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
     nav.classList.toggle('scrolled', y > 40);
     if (y > lastY + 6 && y > 500) nav.classList.add('hide');
     else if (y < lastY - 6) nav.classList.remove('hide');
@@ -177,35 +185,46 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* 한 프레임에 한 번만: 위치를 모두 먼저 읽고(read), 그다음 한꺼번에 쓴다(write).
+     읽기·쓰기가 섞이면 브라우저가 매번 레이아웃을 다시 계산해 버벅인다. */
+  let v2 = null;                  // 아래 v2 블록이 채움
   function frame() {
-    // 가로 스크롤 공정 카드
-    if (dirty && !reduce && innerWidth > 720 && process) {
-      const r = process.getBoundingClientRect();
-      const total = process.offsetHeight - innerHeight;
-      const p = clamp(-r.top / total, 0, 1);
-      const dist = track.scrollWidth - innerWidth;
-      track.style.setProperty('--px', -dist * p + 'px');
-      pline.style.setProperty('--pp', p);
-    }
-    // 속도 반응 마퀴
+    const H = innerHeight, Wd = innerWidth;
+    if (dirty && !reduce) {
+      // ---- read ----
+      const wide = Wd > 720;
+      const pTop = wide && process ? process.getBoundingClientRect().top : null;
+      const gR = wide ? galleryMains.map(g => g.getBoundingClientRect()) : null;
+      const v2r = v2 ? v2.read(H) : null;
+      // ---- write ----
+      if (pTop !== null) {
+        const p = clamp(-pTop / procTotal, 0, 1);
+        track.style.setProperty('--px', (-trackDist * p).toFixed(1) + 'px');
+        pline.style.setProperty('--pp', p.toFixed(4));
+      }
+      if (gR) gR.forEach((r, i) => {
+        if (r.bottom < 0 || r.top > H) return;
+        const p = clamp(1 - (r.top + r.height / 2) / H, 0, 1);
+        galleryMains[i].style.setProperty('--gs', (1.12 - p * .12).toFixed(3));
+      });
+      if (v2r) v2.write(v2r, H);
+      dirty = false;
+    } else if (dirty && v2) { v2.write(v2.read(innerHeight), innerHeight); dirty = false; }
+    // 속도 반응 마퀴 (보일 때만)
     if (!reduce) {
-      const boost = 1 + Math.min(Math.abs(vel) * .12, 8);
-      if (marqueeOn) marquees.forEach((t, i) => {
-        const w = mWidths[i] || 1;
-        const dir = i % 2 ? 1 : -1;
-        mPos[i] += dir * .6 * boost * (vel < 0 ? -1 : 1);
-        if (mPos[i] <= -w) mPos[i] += w;
-        if (mPos[i] > 0) mPos[i] -= w;
-        t.style.transform = `translate3d(${mPos[i]}px,0,0)`;
-      });
+      if (marqueeOn) {
+        const boost = 1 + Math.min(Math.abs(vel) * .12, 8);
+        marquees.forEach((t, i) => {
+          const w = mWidths[i] || 1;
+          const dir = i % 2 ? 1 : -1;
+          mPos[i] += dir * .6 * boost * (vel < 0 ? -1 : 1);
+          if (mPos[i] <= -w) mPos[i] += w;
+          if (mPos[i] > 0) mPos[i] -= w;
+          t.style.transform = `translate3d(${mPos[i].toFixed(1)}px,0,0)`;
+        });
+      }
       vel *= .92;
-      // 갤러리 확대 → 원래 크기
-      if (dirty && innerWidth > 720) galleryMains.forEach(g => {
-        const r = g.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const p = clamp(1 - (r.top + r.height / 2) / innerHeight, 0, 1);
-        g.style.setProperty('--gs', (1.12 - p * .12).toFixed(4));
-      });
+      if (v2) v2.skew();
     }
     requestAnimationFrame(frame);
   }
@@ -215,16 +234,21 @@
   const cursor = $('.cursor'), dot = $('.cursor-dot'), label = $('.cursor-label');
   let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
   if (fine && !reduce) {
+    // 커서·미리보기·잔상은 마우스가 움직일 때만 돌고, 멈추면 쉰다
+    let cursorRun = false;
+    const loop = () => {
+      cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18);
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > .3) requestAnimationFrame(loop); else cursorRun = false;
+    };
     addEventListener('pointermove', e => {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      if (!cursorRun) { cursorRun = true; requestAnimationFrame(loop); }
+      if (!pvRun && pvOn) { pvRun = true; requestAnimationFrame(pvLoop); }
+      if (wakeTrail) wakeTrail();
     }, { passive: true });
-    const loop = () => {
-      cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18);
-      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
+    let pvRun = false;
     document.addEventListener('pointerover', e => {
       const view = e.target.closest('.gallery-main, .work-list a');
       const link = e.target.closest('a, button, summary');
@@ -266,13 +290,13 @@
       a.addEventListener('pointerenter', () => { pvImg.src = a.dataset.preview; pv.classList.add('on'); pvOn = true; });
       a.addEventListener('pointerleave', () => { pv.classList.remove('on'); pvOn = false; });
     });
-    const pvLoop = () => {
+    // left/top 대신 transform으로 움직여 레이아웃 계산을 피함
+    var pvLoop = () => {
       tx = lerp(tx, mx + 40, .12); ty = lerp(ty, my, .12);
-      if (pvOn || pv.classList.contains('on')) pv.style.left = tx + 'px', pv.style.top = ty + 'px';
-      pv.style.rotate = clamp((mx + 40 - tx) * .04, -12, 12) + 'deg';
-      requestAnimationFrame(pvLoop);
+      pv.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`;
+      pv.style.rotate = clamp((mx + 40 - tx) * .04, -12, 12).toFixed(2) + 'deg';
+      if (pvOn || Math.abs(mx + 40 - tx) + Math.abs(my - ty) > .5) requestAnimationFrame(pvLoop); else pvRun = false;
     };
-    pvLoop();
 
     // 메뉴 글자 뒤섞기
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
@@ -293,22 +317,27 @@
   const cv = $('.hero-canvas');
   if (cv) {
     const ctx = cv.getContext('2d');
-    let W, H, dpr, pts = [], visible = true, t = 0;
-    const N = innerWidth < 720 ? 260 : 900;
+    let W, H, dpr, pts = [], visible = true, t = 0, running = false;
+    const N = innerWidth < 720 ? 220 : 520;   // 점 수를 줄여도 구 모양은 그대로
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
       pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
     }
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, innerWidth < 720 ? 1.5 : 2);
+      dpr = Math.min(devicePixelRatio || 1, innerWidth < 720 ? 1.25 : 1.5);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     size(); addEventListener('resize', size);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+    // 화면 밖이면 그리기 루프 자체를 멈춤
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !running) { running = true; requestAnimationFrame(draw); }
+    }).observe(cv);
     const draw = () => {
-      if (visible) {
+      if (!visible) { running = false; return; }
+      {
         ctx.clearRect(0, 0, W, H);
         // 원근 격자 바닥
         const hy = H * .62, cxm = W * .5;
@@ -328,6 +357,7 @@
         const ox = big ? W * .73 : W * .5, oy = big ? H * .42 : H * .62;
         const a = t * .25 + (mx / innerWidth - .5) * .8, b = .35 + (my / innerHeight - .5) * .4;
         const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+        // 색 문자열을 점마다 만들지 않고, 앞·뒤 두 색 + 투명도만 바꿈
         for (const [x, y, z] of pts) {
           const pulse = 1 + Math.sin(t * 2 + y * 6) * .04;
           let X = x * ca - z * sa, Z = x * sa + z * ca;
@@ -335,13 +365,17 @@
           const s = 1.6 / (2.6 - Z);
           const px = ox + X * R * s * pulse, py = oy + Y * R * s * pulse;
           const al = (Z + 1) / 2;
-          ctx.fillStyle = `rgba(${200 + 55 * (1 - al) | 0},${245 - 120 * (1 - al) | 0},${66},${.15 + al * .6})`;
-          ctx.fillRect(px, py, 1.1 + al * 1.6, 1.1 + al * 1.6);
+          ctx.fillStyle = al > .5 ? '#c8f542' : '#ff9a3c';
+          ctx.globalAlpha = .15 + al * .6;
+          const sz = 1.1 + al * 1.6;
+          ctx.fillRect(px, py, sz, sz);
         }
+        ctx.globalAlpha = 1;
       }
-      if (!reduce) { t += .016; requestAnimationFrame(draw); }
+      if (reduce) { running = false; return; }   // 움직임 줄이기: 한 장만 그림
+      t += .016;
+      requestAnimationFrame(draw);
     };
-    draw();
   }
 
   /* ---------- 갤러리 선택 ---------- */
@@ -465,43 +499,68 @@
   const cases = $$('.case');
   const caseNums = cases.map(c => $('.case-num', c));
 
-  function v2frame() {
-    // 속도 기울기 (마우스 기기만, 매 프레임 감쇠)
-    if (!reduce && fine) root.style.setProperty('--skew', clamp(vel * -.12, -3.5, 3.5).toFixed(2) + 'deg');
-    if (!dirty) { requestAnimationFrame(v2frame); return; }
-    if (!reduce) {
-      // 히어로 이탈 (첫 화면 근처에서만)
-      if (scrollY < innerHeight * 1.3) heroEl.style.setProperty('--hp', clamp(scrollY / (innerHeight * .9), 0, 1).toFixed(3));
-      // 사례 번호 시차
-      cases.forEach((c, i) => {
-        const r = c.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        caseNums[i].style.setProperty('--np', (r.top * -.18).toFixed(1) + 'px');
-      });
-      // 이미지 벽
-      if (wall) {
-        const r = wall.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < innerHeight) {
-          const p = clamp(1 - (r.top + r.height) / (innerHeight + r.height), 0, 1);
+  // 기울기는 문서 전체(:root)가 아니라 해당 제목들에만, 값이 바뀔 때만 씀
+  const skewEls = fine && !reduce ? $$('.work-list strong, .case-head h3, .reveal-text') : [];
+  let skewNow = 0, stmtH = 1, litN = -1, hotN = -1, lastHp = -1;
+  const measureV2 = () => { if (statement) stmtH = Math.max(1, statement.offsetHeight - innerHeight * .9); };
+  measureV2(); addEventListener('resize', measureV2); addEventListener('load', measureV2);
+  v2 = {
+    read(H) {
+      const y = scrollY;
+      return {
+        y,
+        cases: reduce ? null : cases.map(c => c.getBoundingClientRect()),
+        wall: !reduce && wall ? wall.getBoundingClientRect() : null,
+        stmtTop: statement && fillWords.length && !reduce ? statement.getBoundingClientRect().top : null
+      };
+    },
+    write(r, H) {
+      if (!reduce) {
+        // 히어로 이탈 (첫 화면 근처에서만, 값이 바뀔 때만)
+        if (r.y < H * 1.3) {
+          const hp = +clamp(r.y / (H * .9), 0, 1).toFixed(3);
+          if (hp !== lastHp) { lastHp = hp; heroEl.style.setProperty('--hp', hp); }
+        }
+        r.cases.forEach((cr, i) => {
+          if (cr.bottom < 0 || cr.top > H) return;
+          caseNums[i].style.setProperty('--np', (cr.top * -.18).toFixed(1) + 'px');
+        });
+        if (r.wall && r.wall.bottom > 0 && r.wall.top < H) {
+          const p = clamp(1 - (r.wall.top + r.wall.height) / (H + r.wall.height), 0, 1);
           wallTilt.style.setProperty('--wy', ((p - .5) * -160).toFixed(1) + 'px');
           wall.style.setProperty('--wp', Math.sin(p * Math.PI).toFixed(3));
         }
       }
-    }
-    // 문장 채우기
-    if (statement && fillWords.length) {
-      let p = 1;
-      if (!reduce) {
-        const r = statement.getBoundingClientRect();
-        p = clamp(-r.top / (statement.offsetHeight - innerHeight * .9), 0, 1);
+      // 문장 채우기: 칠해진 단어 수가 바뀔 때만 클래스 변경
+      if (statement && fillWords.length) {
+        const p = r.stmtTop === null ? 1 : clamp(-r.stmtTop / stmtH, 0, 1);
+        const n = Math.round(p * fillWords.length);
+        const hot = p < 1 ? n - 1 : -1;
+        if (n !== litN) {
+          const lo = Math.min(n, litN < 0 ? 0 : litN), hi = Math.max(n, litN < 0 ? fillWords.length : litN);
+          for (let i = lo; i < hi; i++) fillWords[i].classList.toggle('lit', i < n);
+          litN = n;
+        }
+        if (hot !== hotN) {
+          if (fillWords[hotN]) fillWords[hotN].classList.remove('hot');
+          if (fillWords[hot]) fillWords[hot].classList.add('hot');
+          hotN = hot;
+        }
       }
-      const n = Math.round(p * fillWords.length);
-      fillWords.forEach((w, i) => { w.classList.toggle('lit', i < n); w.classList.toggle('hot', i === n - 1 && p < 1); });
+    },
+    skew() {
+      if (!skewEls.length) return;
+      const s = Math.round(clamp(vel * -.12, -3.5, 3.5) * 10) / 10;
+      if (s === skewNow) return;
+      skewNow = s;
+      skewEls.forEach(e => e.style.setProperty('--skew', s + 'deg'));
     }
-    dirty = false;
-    requestAnimationFrame(v2frame);
-  }
-  requestAnimationFrame(v2frame);
+  };
+  dirty = true;
+
+  // 화면 밖 구역의 반복 애니메이션은 멈춤 (.off → CSS에서 animation 일시정지)
+  const offIO = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '100px 0px' });
+  $$('.hero, .marquee-wrap, .process, .statement, .wall, .case, .measurement, .sources, footer').forEach(el => offIO.observe(el));
 
   // 사례 색을 배경 오로라에
   const ambColors = { orot: 'rgb(255,106,43)', global: 'rgb(63,210,255)', clinic: 'rgb(143,180,255)', hana: 'rgb(255,189,74)' };
@@ -568,29 +627,41 @@
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { kin.classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe(kin);
     const letters = $$('.k', kin);
     if (fine && !reduce) {
+      // 글자 위치는 한 번에 모두 읽고(read) 나서 쓴다(write)
+      let kinQueued = false, kx = 0, ky = 0;
       kin.addEventListener('pointermove', e => {
-        letters.forEach(l => {
-          const r = l.getBoundingClientRect();
-          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        kx = e.clientX; ky = e.clientY;
+        if (kinQueued) return; kinQueued = true;
+        requestAnimationFrame(() => { kinQueued = false; kinMove(kx, ky); });
+      });
+      const kinMove = (ex, ey) => {
+        const rects = letters.map(l => l.getBoundingClientRect());
+        letters.forEach((l, i) => {
+          const r = rects[i];
+          const dx = ex - (r.left + r.width / 2), dy = ey - (r.top + r.height / 2);
           const f = clamp(1 - Math.hypot(dx, dy) / 260, 0, 1);
           l.style.setProperty('--ky', (-f * 40).toFixed(1) + 'px');
           l.style.setProperty('--ks', (1 + f * .25).toFixed(3));
           l.style.setProperty('--kr', (dx * -.04 * f).toFixed(1) + 'deg');
           l.style.setProperty('--kc', f.toFixed(2));
         });
-      });
+      };
       kin.addEventListener('pointerleave', () => letters.forEach(l => { ['--ky', '--ks', '--kr', '--kc'].forEach(v => l.style.removeProperty(v)); }));
-    } else {
-      // 터치 기기: 글자가 차례로 물결
-      let w = 0;
-      setInterval(() => {
+    } else if (!reduce) {
+      // 터치 기기: 글자가 차례로 물결 (화면에 보일 때만)
+      let w = 0, timer = 0;
+      const wave = () => {
         letters.forEach((l, i) => {
           const f = Math.max(0, Math.sin(w - i * .7));
           l.style.setProperty('--ky', (-f * 18).toFixed(1) + 'px');
           l.style.setProperty('--kc', f.toFixed(2));
         });
         w += .35;
-      }, reduce ? 1e9 : 90);
+      };
+      new IntersectionObserver(([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = setInterval(wave, 90);
+      }).observe(kin);
     }
   }
 
@@ -621,10 +692,11 @@
     const sizeT = () => { tr.width = innerWidth; tr.height = innerHeight; };
     sizeT(); addEventListener('resize', sizeT);
     addEventListener('pointermove', e => { pts.push({ x: e.clientX, y: e.clientY, life: 1 }); if (pts.length > 40) pts.shift(); }, { passive: true });
-    let wasEmpty = false;
+    // 마우스가 멈춰 잔상이 다 사라지면 루프도 멈추고, 다시 움직이면 깨움
+    let trailRun = false;
+    wakeTrail = () => { if (!trailRun) { trailRun = true; requestAnimationFrame(drawT); } };
     const drawT = () => {
-      if (!pts.length) { if (!wasEmpty) { tc.clearRect(0, 0, tr.width, tr.height); wasEmpty = true; } requestAnimationFrame(drawT); return; }
-      wasEmpty = false;
+      if (!pts.length) { tc.clearRect(0, 0, tr.width, tr.height); trailRun = false; return; }
       tc.clearRect(0, 0, tr.width, tr.height);
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
