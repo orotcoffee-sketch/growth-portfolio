@@ -1,5 +1,4 @@
 @font-face{font-family:Geist;src:url(assets/Geist.woff2) format("woff2"),url(assets/Geist.ttf) format("truetype");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Noto Sans KR Local";src:url(assets/NotoSansKR.ttf) format("truetype");font-weight:100 900;font-display:swap}
 
 :root{
   --bg:#07130d;--bg2:#0b1b13;--surface:#0f2219;--surface2:#13291f;
@@ -11,7 +10,7 @@
   --gutter:clamp(1.15rem,5vw,5.5rem);
   --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.76,0,.24,1);
   --r:22px;
-  --font:"Pretendard Variable",Pretendard,Geist,"Noto Sans KR Local","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --font:"Pretendard Variable",Pretendard,Geist,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
@@ -41,7 +40,7 @@ small{font-size:.8em}
 .loader-words span{display:block;animation:words 1.6s var(--ease-io) infinite}
 @keyframes words{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-100%)}50%,70%{transform:translateY(-200%)}75%,95%{transform:translateY(-300%)}100%{transform:translateY(0)}}
 .loader-bar{width:min(60vw,320px);height:2px;background:var(--line)}
-.loader-bar i{display:block;height:100%;background:var(--lime);width:var(--load,0%);transition:width .2s}
+.loader-bar i{display:block;height:100%;background:var(--lime);width:100%;transform:scaleX(0);transform-origin:left}
 body.loaded .loader{opacity:0;visibility:hidden}
 .curtain{position:fixed;inset:0;z-index:149;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none}
 .curtain i{background:var(--lime);transform:scaleY(0);transform-origin:bottom}
@@ -781,6 +780,20 @@ code{font:600 .88em ui-monospace,Consolas,monospace;padding:.1em .35em;border-ra
 .measurement::before{inset:-48px 0 0 -48px;animation:gridMoveT 20s linear infinite}
 @keyframes gridMoveT{to{transform:translate3d(48px,48px,0)}}
 .work-preview{will-change:translate}
+/* 렌더링 층(layer) 줄이기: 평소엔 평면, 마우스로 기울일 때만 3D */
+.split .ch{will-change:auto}
+[data-tilt]{transform:none;transform-style:flat}
+[data-tilt].tilting,.motion [data-tilt].rv.in.tilting{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.process-track li{transform:none}
+.process-track li.tilting{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.process-track li:hover{transform:translateY(-6px)}
+.process-track li.tilting:hover{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-6px)}
+/* 이미지 벽: 그림 36장마다 큰 그림자·필터를 주면 화면에 들어올 때마다 무겁게 다시 그림
+   → 그림자 작게, 필터 대신 벽 전체에 어두운 막 한 장 */
+.wall-track img{box-shadow:0 12px 24px rgba(0,0,0,.45);filter:none;transition:transform .5s var(--ease)}
+.wall-track img:hover{transform:scale(1.06);filter:none}
+.wall-tilt::after{content:"";position:absolute;inset:0;background:rgba(7,19,13,.22);pointer-events:none}
+.wall-tilt{transform-style:flat}
 @media (hover:none),(max-width:720px){.aurora i{opacity:.08;will-change:auto}}
 
 /* ===== v4 · 발표 흐름 7단계 + 발표 대본 ===== */

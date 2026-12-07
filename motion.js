@@ -70,8 +70,8 @@
       const cap = loadedWin || now - start > 2600 ? 1 : .9;
       const p = Math.min(cap, 1 - Math.pow(1 - t, 3));
       num.textContent = Math.round(p * 100);
-      bar.style.setProperty('--load', p * 100 + '%');
-      bar.firstElementChild.style.width = p * 100 + '%';
+      // width 대신 transform: 레이아웃 계산 없이 막대만 늘어남
+      bar.firstElementChild.style.transform = `scaleX(${p.toFixed(3)})`;
       if (p < 1) requestAnimationFrame(tick); else setTimeout(finishLoad, 150);
     };
     requestAnimationFrame(tick);
