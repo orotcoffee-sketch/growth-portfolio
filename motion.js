@@ -62,7 +62,10 @@
     setTimeout(() => $('.loader')?.remove(), 1400);
     setTimeout(() => $('.curtain')?.remove(), 1800);
   }
-  if (reduce) { finishLoad(); }
+  // 로딩 화면은 첫 방문에만: 한 번 본 사람은 바로 내용으로
+  const seenIntro = document.documentElement.classList.contains('no-intro');
+  try { localStorage.setItem('gp-intro', '1'); } catch (e) {}
+  if (reduce || seenIntro) { finishLoad(); }
   else {
     const start = performance.now();
     const DUR = 750;
