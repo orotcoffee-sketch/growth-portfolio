@@ -608,22 +608,7 @@
     if (t) burst(e.clientX, e.clientY);
   });
 
-  // 문자 뒤섞기로 영문 소제목 등장
-  const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
-  const scrambleIn = el => {
-    const orig = el.textContent;
-    let f = 0;
-    const t = setInterval(() => {
-      el.textContent = orig.split('').map((c, i) => c === ' ' || i < f / 2 ? c : glyphs[Math.random() * glyphs.length | 0]).join('');
-      if (++f > orig.length * 2) { clearInterval(t); el.textContent = orig; }
-    }, 30);
-  };
-  if (!reduce) {
-    const sIO = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return; scrambleIn(e.target); sIO.unobserve(e.target);
-    }), { threshold: 1 });
-    $$('.eyebrow').forEach(el => { if (!/[가-힣]/.test(el.textContent) && !el.closest('.hero')) sIO.observe(el); });
-  }
+  // Hiring portfolio labels stay readable during scrolling; no automatic letter scrambling.
 
   // 키네틱 푸터 글자
   const kin = $('.kinetic');
